@@ -27,12 +27,12 @@ Siehe Abschnitt „Übernommener Code“ in den [Anforderungen](Anforderungen.md
 - [ ] ausführbar
 
 ### Basisanforderung
-- [ ] CRUD für eine Kuchensorte
-- [ ] mindestens ein Test
+- [x] CRUD für eine Kuchensorte
+- [x] mindestens ein Test
 
 ### 1 Ausbau GL
-- [ ] Einfügen der Kuchen vollständig implementiert (siehe [Anforderungen](Anforderungen.md))
-- [ ] Unterstützung von mindestens zwei Kuchensorten
+- [x] Einfügen der Kuchen vollständig implementiert (siehe [Anforderungen](Anforderungen.md))
+- [x] Unterstützung von mindestens zwei Kuchensorten
 
 ### 2 Testabdeckung
 abhängig von 1

@@ -16,15 +16,9 @@ public class Kuchenoperation {
         Obstkuchen,
         Obsttorte,
     }
-    //Liste oder Hashmap? Hashset?
-    // 1 Liste die "Kuchen" nimmt. Polymoprh Kuchensorten, aber wie dann zugriff auf Werte?
-    // Einügen dann geändert werden
-    //Verkaufsobjekt oder Kuchen?
-    List<KuchenImpl> kuchenliste = new ArrayList<>();
+
     Map<Integer, KuchenImpl> kuchenMap = new HashMap<>();
-
-
-    int arrayCounter = 0;
+    int arrayCounter = 1;
     ArrayList<Integer> openIds = new ArrayList<>();
 
     //Einfügen
@@ -40,57 +34,64 @@ public class Kuchenoperation {
                 if (kremsorte == null ||obstsorte == null) {
                     return null;
                 }
-                arrayCounter++;
-                KuchenImpl kuchen = new KremkuchenImpl(kremsorte, hersteller, allergen, naehrwert, Duration.ofDays(haltbarkeit), BigDecimal.valueOf(preis), inspektionsdatum, arrayCounter);
 
-                kuchenMap.put(arrayCounter, kuchen);
-                kuchenliste.add(kuchen);
-                return arrayCounter;
+                int kuchenIdKrem;
+                if(openIds.isEmpty()){
+                    kuchenIdKrem = arrayCounter;
+                    arrayCounter++;
+                }
+                else{
+                    kuchenIdKrem = openIds.get(0);
+                    openIds.remove(0);
+                }
+                KuchenImpl kuchen = new KremkuchenImpl(kremsorte, hersteller, allergen, naehrwert, Duration.ofDays(haltbarkeit), BigDecimal.valueOf(preis), inspektionsdatum, kuchenIdKrem);
+
+                kuchenMap.put(kuchenIdKrem, kuchen);
+
+                return kuchenIdKrem;
 
             case Obstkuchen:
                 if (kremsorte == null ||obstsorte == null) {
                     return null;
                 }
-                arrayCounter++;
-                KuchenImpl obstkuchen = new ObstkuchenImpl(obstsorte, hersteller, allergen, naehrwert, Duration.ofDays(haltbarkeit), BigDecimal.valueOf(preis), inspektionsdatum, arrayCounter);
+                int kuchenIdObst;
+                if(openIds.isEmpty()){
+                    kuchenIdObst = arrayCounter;
+                    arrayCounter++;
+                }
+                else{
+                    kuchenIdObst = openIds.get(0);
+                    openIds.remove(0);
+                }
+                KuchenImpl obstkuchen = new ObstkuchenImpl(obstsorte, hersteller, allergen, naehrwert, Duration.ofDays(haltbarkeit), BigDecimal.valueOf(preis), inspektionsdatum, kuchenIdObst);
 
-                kuchenMap.put(arrayCounter, obstkuchen);
-                kuchenliste.add(obstkuchen);
-                return arrayCounter;
+                kuchenMap.put(kuchenIdObst, obstkuchen);
+                return kuchenIdObst;
 
             case Obsttorte:
                 if(kremsorte == null || obstsorte == null) {
                     return null;
                 }
-                arrayCounter++;
-                KuchenImpl obsttorte = new ObsttorteImpl( obstsorte, kremsorte, hersteller, allergen, naehrwert, Duration.ofDays(haltbarkeit), BigDecimal.valueOf(preis), inspektionsdatum, arrayCounter);
+                int kuchenIdTorte;
+                if(openIds.isEmpty()){
+                    kuchenIdTorte = arrayCounter;
+                    arrayCounter++;
+                }
+                else{
+                    kuchenIdTorte = openIds.get(0);
+                    openIds.remove(0);
+                }
+                KuchenImpl obsttorte = new ObsttorteImpl( obstsorte, kremsorte, hersteller, allergen, naehrwert, Duration.ofDays(haltbarkeit), BigDecimal.valueOf(preis), inspektionsdatum, kuchenIdTorte);
 
-                kuchenMap.put(arrayCounter, obsttorte);
-                kuchenliste.add(obsttorte);
-                return arrayCounter;
+                kuchenMap.put(kuchenIdTorte, obsttorte);
+                return kuchenIdTorte;
 
             default:
                 return null;
         }
 
     }
-    //Auflisten
-    /*
-    public KuchenImpl[] auflisten(){
 
-        if(kuchenliste.isEmpty()) {
-            return new KuchenImpl[0];
-        }
-
-        KuchenImpl[] allCakeList = new KuchenImpl[kuchenliste.size()];
-        for (int i = 0; i < kuchenliste.size(); i++) {
-            allCakeList[i] = kuchenliste.get(i);
-        }
-
-        return allCakeList;
-    }
-
-     */
     public KuchenImpl[] auflisten2(){
 
         if(kuchenMap.isEmpty()) {
@@ -106,39 +107,7 @@ public class Kuchenoperation {
 
         return allCakeList;
     }
-/*
-    public ArrayList<KuchenImpl> auflisten(Sorten sorten){
-        ArrayList<KuchenImpl> specificCakeList = new ArrayList<>();
 
-        switch (sorten) {
-            case Sorten.Kremkuchen:
-                for (KuchenImpl kuchen : kuchenliste) {
-                    if (kuchen instanceof KremkuchenImpl) {
-                        specificCakeList.add(kuchen);
-                    }
-                }
-                return specificCakeList;
-            case Sorten.Obstkuchen:
-                for (KuchenImpl kuchen : kuchenliste) {
-                    if (kuchen instanceof ObstkuchenImpl) {
-                        specificCakeList.add(kuchen);
-                    }
-                }
-                return specificCakeList;
-            case Sorten.Obsttorte:
-                for (KuchenImpl kuchen : kuchenliste) {
-                    if (kuchen instanceof ObsttorteImpl) {
-
-                        specificCakeList.add(kuchen);
-                    }
-                }
-                return specificCakeList;
-            default:
-                return null;
-        }
-    }
-
- */
     public ArrayList<KuchenImpl> auflisten2(Sorten sorte) {
         ArrayList<KuchenImpl> result = new ArrayList<>();
 
@@ -186,30 +155,6 @@ public class Kuchenoperation {
 
 
     static void main() {
-        List<KuchenImpl> kuchenliste = new ArrayList<>();
-        List<KuchenImpl> kuchenliste2 = new ArrayList<>();
-        Map<Integer, KuchenImpl> kuchenMap = new HashMap<>();
-        HerstellerImpl hersteller = new HerstellerImpl("TestHersteller");
-        Collection<Allergen> allergenen = new ArrayList<>();
-        allergenen.add(Allergen.Erdnuss);
-        int naehrwert = 100;
-        Duration haltbarkeit = Duration.ofDays(7);
-        BigDecimal preis = BigDecimal.valueOf(10.0);
-        Date inspektionsdatum = new Date();
-        int fachnummer = 1;
-        String kremsorte = "Vanille";
-        String obstsorte = "Erdbeere";
 
-        KuchenImpl kuchen = new KremkuchenImpl(kremsorte,hersteller, allergenen, naehrwert, haltbarkeit,preis,inspektionsdatum,fachnummer);
-        KremkuchenImpl kuchen2 = new KremkuchenImpl( kremsorte,hersteller, allergenen, naehrwert, haltbarkeit,preis,inspektionsdatum,fachnummer);
-        kuchenliste.add(kuchen);
-        kuchenliste2.add(kuchenliste.get(0));
-        kuchenMap.put(3, kuchen);
-        kuchenMap.put(4, kuchen2);
-
-        for (KuchenImpl kucen : kuchenMap.values()) {
-            System.out.println(kucen.getAllergene());
-
-        }
     }
 }

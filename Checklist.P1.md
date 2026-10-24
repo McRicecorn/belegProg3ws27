@@ -36,13 +36,13 @@ Siehe Abschnitt „Übernommener Code“ in den [Anforderungen](Anforderungen.md
 
 ### 2 Testabdeckung
 abhängig von 1
-- [ ] Einfügen der Kuchen vollständig getestet (mindestens Pfadabdeckung)
+- [x] Einfügen der Kuchen vollständig getestet (mindestens Pfadabdeckung)
 
 ### 3 Stellvertretertests
 abhängig von 1
-- [ ] mindestens zwei Tests mit Mockito
+- [x] mindestens zwei Tests mit Mockito
 
 ### 4 vollständige GL
 abhängig von 1
-- [ ] GL erfüllt alle Anforderungen lt. [Anforderungsdokument](Anforderungen.md)
+- [x] GL erfüllt alle Anforderungen lt. [Anforderungsdokument](Anforderungen.md)
 

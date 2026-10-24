@@ -71,4 +71,6 @@ public class KuchenImpl implements Kuchen, Verkaufsobjekt {
     public Duration getHaltbarkeit() {
         return Haltbarkeit;
     }
+
+
 }

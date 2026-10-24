@@ -16,22 +16,22 @@ public class Kuchenoperation {
         Obstkuchen,
         Obsttorte,
     }
-
+    //3Listen
     Map<Integer, KuchenImpl> kuchenMap = new HashMap<>();
     int arrayCounter = 1;
     ArrayList<Integer> openIds = new ArrayList<>();
 
     //Einfügen
     public Integer einfuegen(Sorten sorte, Hersteller hersteller, Collection<Allergen> allergen,
-                             int naehrwert, int haltbarkeit, double preis, Date inspektionsdatum,
+                             int naehrwert, Duration haltbarkeit, BigDecimal preis, Date inspektionsdatum,
                              String kremsorte, String obstsorte) {
-        if( sorte == null || hersteller == null || allergen == null || naehrwert <= 0 || haltbarkeit <= 0 ||
-            preis <= 0.0 || inspektionsdatum == null ){
+        if( sorte == null || hersteller == null || allergen == null || naehrwert <= 0 || haltbarkeit == null|| haltbarkeit.isNegative()|| haltbarkeit.isZero() ||
+            preis.compareTo(BigDecimal.ZERO) <= 0 || inspektionsdatum == null ){
             return null;
         }
         switch (sorte) {
             case Kremkuchen:
-                if (kremsorte == null ||obstsorte == null) {
+                if (kremsorte == null ) {
                     return null;
                 }
 
@@ -44,14 +44,14 @@ public class Kuchenoperation {
                     kuchenIdKrem = openIds.get(0);
                     openIds.remove(0);
                 }
-                KuchenImpl kuchen = new KremkuchenImpl(kremsorte, hersteller, allergen, naehrwert, Duration.ofDays(haltbarkeit), BigDecimal.valueOf(preis), inspektionsdatum, kuchenIdKrem);
+                KuchenImpl kuchen = new KremkuchenImpl(kremsorte, hersteller, allergen, naehrwert, haltbarkeit, preis, inspektionsdatum, kuchenIdKrem);
 
                 kuchenMap.put(kuchenIdKrem, kuchen);
 
                 return kuchenIdKrem;
 
             case Obstkuchen:
-                if (kremsorte == null ||obstsorte == null) {
+                if (obstsorte == null) {
                     return null;
                 }
                 int kuchenIdObst;
@@ -63,7 +63,7 @@ public class Kuchenoperation {
                     kuchenIdObst = openIds.get(0);
                     openIds.remove(0);
                 }
-                KuchenImpl obstkuchen = new ObstkuchenImpl(obstsorte, hersteller, allergen, naehrwert, Duration.ofDays(haltbarkeit), BigDecimal.valueOf(preis), inspektionsdatum, kuchenIdObst);
+                KuchenImpl obstkuchen = new ObstkuchenImpl(obstsorte, hersteller, allergen, naehrwert, haltbarkeit, preis, inspektionsdatum, kuchenIdObst);
 
                 kuchenMap.put(kuchenIdObst, obstkuchen);
                 return kuchenIdObst;
@@ -81,7 +81,7 @@ public class Kuchenoperation {
                     kuchenIdTorte = openIds.get(0);
                     openIds.remove(0);
                 }
-                KuchenImpl obsttorte = new ObsttorteImpl( obstsorte, kremsorte, hersteller, allergen, naehrwert, Duration.ofDays(haltbarkeit), BigDecimal.valueOf(preis), inspektionsdatum, kuchenIdTorte);
+                KuchenImpl obsttorte = new ObsttorteImpl( obstsorte, kremsorte, hersteller, allergen, naehrwert, haltbarkeit, preis, inspektionsdatum, kuchenIdTorte);
 
                 kuchenMap.put(kuchenIdTorte, obsttorte);
                 return kuchenIdTorte;
@@ -94,9 +94,7 @@ public class Kuchenoperation {
 
     public KuchenImpl[] auflisten2(){
 
-        if(kuchenMap.isEmpty()) {
-            return new KuchenImpl[0];
-        }
+
 
         KuchenImpl[] allCakeList = new KuchenImpl[kuchenMap.size()];
         int i = 0;
@@ -109,18 +107,20 @@ public class Kuchenoperation {
     }
 
     public ArrayList<KuchenImpl> auflisten2(Sorten sorte) {
+        if(sorte == null)
+            return null;
         ArrayList<KuchenImpl> result = new ArrayList<>();
 
-        for (KuchenImpl kuchen : kuchenMap.values()) {
+        for (KuchenImpl cake : kuchenMap.values()) {
             switch (sorte) {
                 case Kremkuchen -> {
-                    if (kuchen instanceof KremkuchenImpl) result.add(kuchen);
+                    if (cake instanceof KremkuchenImpl) result.add(cake);
                 }
                 case Obstkuchen -> {
-                    if (kuchen instanceof ObstkuchenImpl) result.add(kuchen);
+                    if (cake instanceof ObstkuchenImpl) result.add(cake);
                 }
                 case Obsttorte -> {
-                    if (kuchen instanceof ObsttorteImpl) result.add(kuchen);
+                    if (cake instanceof ObsttorteImpl) result.add(cake);
                 }
             }
         }
@@ -134,10 +134,10 @@ public class Kuchenoperation {
     public boolean bearbeiten(int id, Date inspektionsdatum) {
         if (inspektionsdatum != null && id > 0 && kuchenMap.containsKey(id)) {
             KuchenImpl kuchen = kuchenMap.get(id);
-            if (kuchen != null) {
+
                 kuchen.setInspektionsdatum(inspektionsdatum);
                 return true;
-            }
+
         }
 
         return false;
@@ -154,7 +154,5 @@ public class Kuchenoperation {
 
 
 
-    static void main() {
 
-    }
 }

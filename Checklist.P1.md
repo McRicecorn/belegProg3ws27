@@ -15,16 +15,16 @@ Siehe Abschnitt „Übernommener Code“ in den [Anforderungen](Anforderungen.md
 0 Punkte, wenn die grundsätzlichen Anforderungen nicht erfüllt sind. 1 Punkt für die Erfüllung der Basisanforderung und darauf aufbauend je ein Punkt für die nummerierten Anforderungen.
 
 ### grundsätzliche Anforderungen
-- [ ] übernommener Code gekennzeichnet
-- [ ] Abgabe als zip-Archiv mit dem Projekt im root
-- [ ] IntelliJ-Projekt (kein Gradle, Maven o.ä.)
-- [ ] keine weiteren Bibliotheken außer JUnit5, Mockito und JavaFX (und deren Abhängigkeiten)
-- [ ] keine Umlaute, Sonderzeichen, etc. in Datei- und Pfadnamen
-- [ ] kompilierbar
-- [ ] Trennung zwischen Test- und Produktiv-Code
-- [ ] geforderte main-Methoden nur im default package des Moduls belegProg3, nicht in den Submodulen (für diesen Prototyp nicht relevant)
-- [ ] keine vorgetäuschte Funktionalität (inkl. leere und trivial tautologische Tests)
-- [ ] ausführbar
+- [x] übernommener Code gekennzeichnet
+- [x] Abgabe als zip-Archiv mit dem Projekt im root
+- [x] IntelliJ-Projekt (kein Gradle, Maven o.ä.)
+- [x] keine weiteren Bibliotheken außer JUnit5, Mockito und JavaFX (und deren Abhängigkeiten)
+- [x] keine Umlaute, Sonderzeichen, etc. in Datei- und Pfadnamen
+- [x] kompilierbar
+- [x] Trennung zwischen Test- und Produktiv-Code
+- [x] geforderte main-Methoden nur im default package des Moduls belegProg3, nicht in den Submodulen (für diesen Prototyp nicht relevant)
+- [x] keine vorgetäuschte Funktionalität (inkl. leere und trivial tautologische Tests)
+- [x] ausführbar
 
 ### Basisanforderung
 - [x] CRUD für eine Kuchensorte
@@ -36,7 +36,7 @@ Siehe Abschnitt „Übernommener Code“ in den [Anforderungen](Anforderungen.md
 
 ### 2 Testabdeckung
 abhängig von 1
-- [x] Einfügen der Kuchen vollständig getestet (mindestens Pfadabdeckung)
+- [x] Einfügen der Kuchen vollständig getestet (mindestens Pfadabdeckung) _//Default values im Switch absichtlich nicht erreicht._
 
 ### 3 Stellvertretertests
 abhängig von 1

@@ -11,11 +11,7 @@ import java.util.*;
 
 public class Kuchenoperation {
 
-    public enum Sorten {
-        Kremkuchen,
-        Obstkuchen,
-        Obsttorte,
-    }
+
     //3Listen
     Map<Integer, KuchenImpl> kuchenMap = new HashMap<>();
     int arrayCounter = 1;
@@ -92,6 +88,10 @@ public class Kuchenoperation {
 
     }
 
+
+    //Hersteller erstellen ->
+
+    //READ
     public KuchenImpl[] auflisten2(){
 
 

@@ -14,10 +14,12 @@ public class Kuchenoperation {
 
     //3Listen
     Map<Integer, KuchenImpl> kuchenMap = new HashMap<>();
+    HashMap<String, Hersteller> herstellerSet = new HashMap<>();
     int arrayCounter = 1;
     ArrayList<Integer> openIds = new ArrayList<>();
 
     //Einfügen
+    //Statt spezifisch kremsorte obstsorte/ mainsorte extrasorte
     public Integer einfuegen(Sorten sorte, Hersteller hersteller, Collection<Allergen> allergen,
                              int naehrwert, Duration haltbarkeit, BigDecimal preis, Date inspektionsdatum,
                              String kremsorte, String obstsorte) {
@@ -90,6 +92,13 @@ public class Kuchenoperation {
 
 
     //Hersteller erstellen ->
+    public boolean createHersteller(String herstellerName){
+        if(herstellerSet.containsKey(herstellerName)|| herstellerName == null || herstellerName.isBlank())
+            return false;
+        Hersteller hersteller = new HerstellerImpl(herstellerName);
+        herstellerSet.put(hersteller.getName(), hersteller);
+        return true;
+    }
 
     //READ
     public KuchenImpl[] auflisten2(){
@@ -106,12 +115,12 @@ public class Kuchenoperation {
         return allCakeList;
     }
 
-    public ArrayList<KuchenImpl> auflisten2(Sorten sorte) {
+    public List<Kuchen> auflisten2(Sorten sorte) {
         if(sorte == null)
             return null;
-        ArrayList<KuchenImpl> result = new ArrayList<>();
+        ArrayList<Kuchen> result = new ArrayList<>();
 
-        for (KuchenImpl cake : kuchenMap.values()) {
+        for (Kuchen cake : kuchenMap.values()) {
             switch (sorte) {
                 case Kremkuchen -> {
                     if (cake instanceof KremkuchenImpl) result.add(cake);
@@ -130,18 +139,20 @@ public class Kuchenoperation {
 
 
     //Bearbeiten (Inspektionsdatum)
-
+    //Muss noch Kuchen ersetzen
     public boolean bearbeiten(int id, Date inspektionsdatum) {
         if (inspektionsdatum != null && id > 0 && kuchenMap.containsKey(id)) {
             KuchenImpl kuchen = kuchenMap.get(id);
 
                 kuchen.setInspektionsdatum(inspektionsdatum);
+
                 return true;
 
         }
 
         return false;
     }
+
     //Löschen
     public boolean loeschen(int id) {
         if (id > 0 && kuchenMap.containsKey(id)) {

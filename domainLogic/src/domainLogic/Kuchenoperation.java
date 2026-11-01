@@ -20,18 +20,19 @@ public class Kuchenoperation {
 
     //Einfügen
     //Statt spezifisch kremsorte obstsorte/ mainsorte extrasorte
-    public Integer einfuegen(Sorten sorte, Hersteller hersteller, Collection<Allergen> allergen,
-                             int naehrwert, Duration haltbarkeit, BigDecimal preis, Date inspektionsdatum,
-                             String kremsorte, String obstsorte) {
-        if( sorte == null || hersteller == null || allergen == null || naehrwert <= 0 || haltbarkeit == null|| haltbarkeit.isNegative()|| haltbarkeit.isZero() ||
-            preis.compareTo(BigDecimal.ZERO) <= 0 || inspektionsdatum == null ){
+    //optionale Werte = inspektionsdatum, Krem -& Obstsorte???
+    public Integer einfuegen(Sorten sorte, String hersteller,BigDecimal preis,Integer naehrwert,Duration haltbarkeit, Collection<Allergen> allergen,
+                             Date inspektionsdatum,
+                             String mainsorte, String extrasorte) {
+        if( sorte == null || hersteller == null|| hersteller.isBlank() || !herstellerSet.containsKey(hersteller) || allergen == null || naehrwert <= 0 || haltbarkeit == null|| haltbarkeit.isNegative()|| haltbarkeit.isZero() ||
+            preis.compareTo(BigDecimal.ZERO) <= 0 || inspektionsdatum == null || mainsorte == null){
             return null;
         }
+        Hersteller hersteller1 = herstellerSet.get(hersteller);
+
         switch (sorte) {
             case Kremkuchen:
-                if (kremsorte == null ) {
-                    return null;
-                }
+
 
                 int kuchenIdKrem;
                 if(openIds.isEmpty()){
@@ -42,16 +43,14 @@ public class Kuchenoperation {
                     kuchenIdKrem = openIds.get(0);
                     openIds.remove(0);
                 }
-                KuchenImpl kuchen = new KremkuchenImpl(kremsorte, hersteller, allergen, naehrwert, haltbarkeit, preis, inspektionsdatum, kuchenIdKrem);
+                KuchenImpl kuchen = new KremkuchenImpl(mainsorte, hersteller1, allergen, naehrwert, haltbarkeit, preis, inspektionsdatum, kuchenIdKrem);
 
                 kuchenMap.put(kuchenIdKrem, kuchen);
 
                 return kuchenIdKrem;
 
             case Obstkuchen:
-                if (obstsorte == null) {
-                    return null;
-                }
+
                 int kuchenIdObst;
                 if(openIds.isEmpty()){
                     kuchenIdObst = arrayCounter;
@@ -61,13 +60,13 @@ public class Kuchenoperation {
                     kuchenIdObst = openIds.get(0);
                     openIds.remove(0);
                 }
-                KuchenImpl obstkuchen = new ObstkuchenImpl(obstsorte, hersteller, allergen, naehrwert, haltbarkeit, preis, inspektionsdatum, kuchenIdObst);
+                KuchenImpl obstkuchen = new ObstkuchenImpl(mainsorte, hersteller1, allergen, naehrwert, haltbarkeit, preis, inspektionsdatum, kuchenIdObst);
 
                 kuchenMap.put(kuchenIdObst, obstkuchen);
                 return kuchenIdObst;
 
             case Obsttorte:
-                if(kremsorte == null || obstsorte == null) {
+                if(extrasorte == null) {
                     return null;
                 }
                 int kuchenIdTorte;
@@ -79,7 +78,7 @@ public class Kuchenoperation {
                     kuchenIdTorte = openIds.get(0);
                     openIds.remove(0);
                 }
-                KuchenImpl obsttorte = new ObsttorteImpl( obstsorte, kremsorte, hersteller, allergen, naehrwert, haltbarkeit, preis, inspektionsdatum, kuchenIdTorte);
+                KuchenImpl obsttorte = new ObsttorteImpl( extrasorte, mainsorte, hersteller1, allergen, naehrwert, haltbarkeit, preis, inspektionsdatum, kuchenIdTorte);
 
                 kuchenMap.put(kuchenIdTorte, obsttorte);
                 return kuchenIdTorte;
@@ -162,6 +161,8 @@ public class Kuchenoperation {
         }
         return false;
     }
+
+    //Hersteller löschen - verknüpfte Kuchen löschen
 
 
 

@@ -327,7 +327,7 @@ class KuchenoperationTest {
             @Test
              void auflisten_emptyList_creme() {
             Kuchenoperation kuchenoperation = new Kuchenoperation();
-            List<Kuchen> specificCakeList = kuchenoperation.auflisten2(Sorten.Kremkuchen);
+            List<KuchenImpl> specificCakeList = kuchenoperation.auflisten2(Sorten.Kremkuchen);
             assertEquals(0, specificCakeList.size());
         }
             @Test
@@ -336,7 +336,7 @@ class KuchenoperationTest {
                 kuchenoperation.einfuegen(Sorten.Kremkuchen, hersteller,  preis,naehrwert, haltbarkeit, allergenen, inspektionsdatum, kremsorte, obstsorte);
 
 
-                List<Kuchen> specificCakeList = kuchenoperation.auflisten2(Sorten.Kremkuchen);
+                List<KuchenImpl> specificCakeList = kuchenoperation.auflisten2(Sorten.Kremkuchen);
                 assertEquals(1, specificCakeList.size());
             }
             @Test
@@ -348,20 +348,20 @@ class KuchenoperationTest {
                 kuchenoperation.einfuegen(Sorten.Obsttorte, hersteller,preis, naehrwert, haltbarkeit, allergenen,  inspektionsdatum,  kremsorte, obstsorte);
 
 
-                List<Kuchen> specificCakeList = kuchenoperation.auflisten2(Sorten.Kremkuchen);
+                List<KuchenImpl> specificCakeList = kuchenoperation.auflisten2(Sorten.Kremkuchen);
                 assertEquals(2, specificCakeList.size());
             }
             @Test
              void auflisten_emptyList_obst() {
             Kuchenoperation kuchenoperation = new Kuchenoperation();
-            List<Kuchen> specificCakeList = kuchenoperation.auflisten2(Sorten.Obstkuchen);
+            List<KuchenImpl> specificCakeList = kuchenoperation.auflisten2(Sorten.Obstkuchen);
             assertEquals(0, specificCakeList.size());
         }
             @Test
             void auflisten_oneValueList_obst() {
                 kuchenoperation.einfuegen(Sorten.Obstkuchen, hersteller,preis, naehrwert, haltbarkeit,allergenen,   inspektionsdatum,  kremsorte, obstsorte);
 
-                List<Kuchen> specificCakeList = kuchenoperation.auflisten2(Sorten.Obstkuchen);
+                List<KuchenImpl> specificCakeList = kuchenoperation.auflisten2(Sorten.Obstkuchen);
                 assertEquals(1, specificCakeList.size());
             }
             @Test
@@ -370,12 +370,12 @@ class KuchenoperationTest {
                 kuchenoperation.einfuegen(Sorten.Obstkuchen, hersteller,  preis,naehrwert, haltbarkeit,allergenen,  inspektionsdatum,  kremsorte, obstsorte);
                 kuchenoperation.einfuegen(Sorten.Kremkuchen, hersteller, preis, naehrwert, haltbarkeit,allergenen,  inspektionsdatum,  kremsorte, obstsorte);
 
-                List<Kuchen> specificCakeList = kuchenoperation.auflisten2(Sorten.Obstkuchen);
+                List<KuchenImpl> specificCakeList = kuchenoperation.auflisten2(Sorten.Obstkuchen);
                 assertEquals(2, specificCakeList.size());
             }
             @Test
              void auflisten_emptyList_torte() {
-                List<Kuchen> specificCakeList = kuchenoperation.auflisten2(Sorten.Obsttorte);
+                List<KuchenImpl> specificCakeList = kuchenoperation.auflisten2(Sorten.Obsttorte);
 
             assertEquals(0, specificCakeList.size());
             }
@@ -384,7 +384,7 @@ class KuchenoperationTest {
             void auflisten_oneValueList_torte() {
                 kuchenoperation.einfuegen(Sorten.Obsttorte, hersteller, preis,naehrwert, haltbarkeit, allergenen,  inspektionsdatum, kremsorte, obstsorte);
 
-                List<Kuchen> specificCakeList = kuchenoperation.auflisten2(Sorten.Obsttorte);
+                List<KuchenImpl> specificCakeList = kuchenoperation.auflisten2(Sorten.Obsttorte);
                 assertEquals(1, specificCakeList.size());
             }
             @Test
@@ -393,13 +393,13 @@ class KuchenoperationTest {
                 kuchenoperation.einfuegen(Sorten.Kremkuchen, hersteller, preis,naehrwert, haltbarkeit,allergenen,   inspektionsdatum, kremsorte, obstsorte);
                 kuchenoperation.einfuegen(Sorten.Obsttorte, hersteller, preis, naehrwert, haltbarkeit,allergenen,  inspektionsdatum, kremsorte, obstsorte);
 
-                List<Kuchen> specificCakeList = kuchenoperation.auflisten2(Sorten.Obsttorte);
+                List<KuchenImpl> specificCakeList = kuchenoperation.auflisten2(Sorten.Obsttorte);
                 assertEquals(2, specificCakeList.size());
             }
 
             @Test
             void auflisten_nullValue(){
-                List<Kuchen> specificCakeList = kuchenoperation.auflisten2(null);
+                List<KuchenImpl> specificCakeList = kuchenoperation.auflisten2(null);
 
                 assertNull(specificCakeList);
             }

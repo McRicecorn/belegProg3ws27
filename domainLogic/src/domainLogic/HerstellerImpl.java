@@ -1,6 +1,8 @@
 package domainLogic;
 
-public class HerstellerImpl implements verwaltung.Hersteller{
+import verwaltung.Hersteller;
+
+public class HerstellerImpl implements Hersteller {
     private String name;
 
     public HerstellerImpl(String name) {

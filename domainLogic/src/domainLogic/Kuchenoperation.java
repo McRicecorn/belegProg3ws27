@@ -100,6 +100,7 @@ public class Kuchenoperation {
     }
 
     //READ
+    //auflisten Hersteller nötig
     public KuchenImpl[] auflisten2(){
 
 
@@ -114,12 +115,12 @@ public class Kuchenoperation {
         return allCakeList;
     }
 
-    public List<Kuchen> auflisten2(Sorten sorte) {
+    public List<KuchenImpl> auflisten2(Sorten sorte) {
         if(sorte == null)
             return null;
-        ArrayList<Kuchen> result = new ArrayList<>();
+        ArrayList<KuchenImpl> result = new ArrayList<>();
 
-        for (Kuchen cake : kuchenMap.values()) {
+        for (KuchenImpl cake : kuchenMap.values()) {
             switch (sorte) {
                 case Kremkuchen -> {
                     if (cake instanceof KremkuchenImpl) result.add(cake);
@@ -136,6 +137,16 @@ public class Kuchenoperation {
         return result;
     }
 
+    public Hersteller[] auflistenHerstelller() {
+        Hersteller[] hersteller = new Hersteller[herstellerSet.size()];
+        int i = 0;
+        for (Hersteller h : herstellerSet.values()) {
+            hersteller[i] = h;
+            i++;
+        }
+
+        return hersteller;
+    }
 
     //Bearbeiten (Inspektionsdatum)
     //Muss noch Kuchen ersetzen
@@ -163,7 +174,11 @@ public class Kuchenoperation {
     }
 
     //Hersteller löschen - verknüpfte Kuchen löschen
-
+    static void main() {
+        Sorten sorte = Sorten.Kremkuchen;
+        boolean works = (sorte.equals("KREMKUCHEN"));
+        System.out.println(works);
+    }
 
 
 

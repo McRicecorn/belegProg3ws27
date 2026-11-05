@@ -1,3 +1,4 @@
+import domainLogic.KuchenImpl;
 import domainLogic.Kuchenoperation;
 import domainLogic.Sorten;
 import kuchen.Allergen;
@@ -17,7 +18,7 @@ public class Console {
             do{
                 System.out.println("enter command:");//view-Funktionalität
                 String command = s.hasNext() ? s.next() : "x";
-                switch (command){
+                switch (command.toUpperCase()){
                     case "ADD" -> add(s);
                     case "READ" -> read(s);
                     case "EXIT" -> System.exit(0);
@@ -30,18 +31,24 @@ public class Console {
     }
 
 
+
+
     // Herstellername - Hersteller wird erstellt
     // bei mehreren Input - Kuchen wird erstellt
     public void add(Scanner s){
+        s.nextLine();
         System.out.println("Was möchtest du einfügen?");
 
-        String[] chosenAdd = s.next().split(" ");
+        String input = s.nextLine();
+
+        String[] chosenAdd = input.split(" ");
+
         if (chosenAdd.length == 1){
 
 
            boolean worked = model.createHersteller(chosenAdd[0]);
            if (worked){
-               System.out.println("Hersteller:" + chosenAdd[0]);
+               System.out.println("Hersteller: " + chosenAdd[0] + " erstellt");
            }
            else {
                System.out.println("Neuer Hersteller konnte nicht erstellt werden");
@@ -50,14 +57,17 @@ public class Console {
         else if  (chosenAdd.length <= 8){
 
             //Wie mach ich die Collection?
-            String[] allergenenString = chosenAdd[2].split(",");
+            String[] allergenenString = chosenAdd[5].split(",");
             Collection<Allergen> allergene = new ArrayList<Allergen>();
             for(String allergen : allergenenString){
                 allergene.add(Allergen.valueOf(allergen));
             }
 
-
-            Integer worked = model.einfuegen(Sorten.valueOf(chosenAdd[0]),chosenAdd[1],new BigDecimal(chosenAdd[2]),Integer.parseInt(chosenAdd[3]), Duration.parse(chosenAdd[4]),allergene ,  new Date(),chosenAdd[6], chosenAdd.length == 8 ? chosenAdd[7] : null);
+            Sorten sorte = chosenAdd[0].equalsIgnoreCase("KREMKUCHEN") ? Sorten.Kremkuchen :
+                    chosenAdd[0].equalsIgnoreCase("OBSTKUCHEN") ? Sorten.Obstkuchen :
+                    chosenAdd[0].equalsIgnoreCase("OBSTTORTE") ? Sorten.Obsttorte :
+                    null;
+            Integer worked = model.einfuegen(sorte,chosenAdd[1],new BigDecimal(chosenAdd[2].replace(",",".")),Integer.parseInt(chosenAdd[3]), Duration.ofDays(Long.parseLong(chosenAdd[4])),allergene ,  new Date(),chosenAdd[6], chosenAdd.length == 8 ? chosenAdd[7] : null);
             System.out.println(worked == null ? "Neuer Kuchen konnte nicht erstellt werden" : worked);
         }
 
@@ -76,36 +86,68 @@ public class Console {
                 6. Allergene""");
         String chosenList = s.next();
 
-        List<Kuchen> list;
+        List<KuchenImpl> list;
         switch (chosenList){
             case "1":
                 list = model.auflisten2(Sorten.Kremkuchen);
-                for (Kuchen k : list){
-                    System.out.println(k.getClass());
+                for (KuchenImpl k : list){
+                    System.out.println(
+                            """
+                                    Fachnummer: %d
+                                    Inspektionsdatum: %s
+                                    Haltbarkeit in Sekunden: %se
+                                    """.formatted(k.getFachnummer(),  k.getInspektionsdatum(),k.getHaltbarkeit().getSeconds())
+                    );
                 }
                 break;
             case "2":
                 list = model.auflisten2(Sorten.Obstkuchen);
-                for (Kuchen k : list){
-                    System.out.println(k.getClass());
+                for (KuchenImpl k : list){
+                    System.out.println(
+                            """
+                                    Fachnummer: %d
+                                    Inspektionsdatum: %s
+                                    Haltbarkeit in Sekunden: %se
+                                    """.formatted(k.getFachnummer(),  k.getInspektionsdatum(),k.getHaltbarkeit().getSeconds())
+                    );
                 }
                 break;
             case "3":
                 list = model.auflisten2(Sorten.Obsttorte);
-                for (Kuchen k : list){
-                    System.out.println(k.getClass());
+                for (KuchenImpl k : list){
+                    System.out.println(
+                            """
+                                    Fachnummer: %d
+                                    Inspektionsdatum: %s
+                                    Haltbarkeit in Sekunden: %se
+                                    """.formatted(k.getFachnummer(),  k.getInspektionsdatum(),k.getHaltbarkeit().getSeconds())
+                    );
                 }
                 break;
             case "4":
                 list = List.of(model.auflisten2());
-                for (Kuchen k : list){
-                    System.out.println(k.getClass());
+                for (KuchenImpl k : list){
+                    System.out.println(
+                            """
+                                    Fachnummer: %d
+                                    Inspektionsdatum: %s
+                                    Haltbarkeit in Sekunden: %se
+                                    """.formatted(k.getFachnummer(),  k.getInspektionsdatum(),k.getHaltbarkeit().getSeconds())
+                    );
                 }
                 break;
             case "5":
-                list = model.auflisten3();
-                for (Hersteller h : list){
-                    System.out.println(h.getClass());
+                List<Hersteller> listHersteller;
+                listHersteller = List.of(model.auflistenHerstelller());
+                list = List.of(model.auflisten2());
+                for (Hersteller h : listHersteller){
+                    long cakeNumber = 0;
+                    for (KuchenImpl k : list){
+                        if (k.getHersteller().equals(h)){
+                            cakeNumber++;
+                        }
+                    }
+                    System.out.println(h.getName() + ": " + cakeNumber + " Kuchen");
                 }
                 break;
             case "6":

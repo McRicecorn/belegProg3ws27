@@ -78,7 +78,5 @@ public class KremkuchenImpl extends KuchenImpl implements kuchen.Kremkuchen{
     }
 
 
-    public void setInspektionsdatum(Date inspektionsdatum) {
-        this.inspektionsdatum = inspektionsdatum;
-    }
+
 }

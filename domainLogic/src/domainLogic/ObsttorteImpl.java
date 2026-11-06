@@ -42,9 +42,6 @@ public class ObsttorteImpl extends KuchenImpl implements kuchen.Obsttorte {
     }
 
 
-    public void setInspektionsdatum(Date inspektionsdatum) {
-        this.inspektionsdatum = inspektionsdatum;
-    }
 
     @Override
     public String getObstsorte() {

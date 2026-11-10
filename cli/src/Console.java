@@ -23,8 +23,8 @@ public class Console {
                     case "READ" -> read(s);
                     case "EXIT" -> System.exit(0);
                     case "ERROR" -> System.out.println("incorrect command syntax");
-                    case "UPDATE" -> System.out.println();
-                    case "DELETE" -> System.out.println();
+                    case "UPDATE" -> update(s);
+                    case "DELETE" -> delete(s);
                 }
             }while(true);
         }
@@ -54,23 +54,22 @@ public class Console {
                System.out.println("Neuer Hersteller konnte nicht erstellt werden");
            };
         }
-        else if  (chosenAdd.length <= 8){
+        else if  (chosenAdd.length == 8 || chosenAdd.length == 7){
 
-            //Wie mach ich die Collection?
+
             String[] allergenenString = chosenAdd[5].split(",");
             Collection<Allergen> allergene = new ArrayList<Allergen>();
             for(String allergen : allergenenString){
                 allergene.add(Allergen.valueOf(allergen));
             }
 
-            Sorten sorte = chosenAdd[0].equalsIgnoreCase("KREMKUCHEN") ? Sorten.Kremkuchen :
-                    chosenAdd[0].equalsIgnoreCase("OBSTKUCHEN") ? Sorten.Obstkuchen :
-                    chosenAdd[0].equalsIgnoreCase("OBSTTORTE") ? Sorten.Obsttorte :
-                    null;
+            Sorten sorte = Sorten.valueOf(chosenAdd[0].trim().substring(0,1).toUpperCase() + chosenAdd[0].substring(1).toLowerCase());
             Integer worked = model.einfuegen(sorte,chosenAdd[1],new BigDecimal(chosenAdd[2].replace(",",".")),Integer.parseInt(chosenAdd[3]), Duration.ofDays(Long.parseLong(chosenAdd[4])),allergene ,  new Date(),chosenAdd[6], chosenAdd.length == 8 ? chosenAdd[7] : null);
             System.out.println(worked == null ? "Neuer Kuchen konnte nicht erstellt werden" : worked);
         }
-
+        else {
+            System.out.println("Invalide eingabe");
+        }
 
     }
 
@@ -142,15 +141,27 @@ public class Console {
                 list = List.of(model.auflisten2());
                 for (Hersteller h : listHersteller){
                     long cakeNumber = 0;
-                    for (KuchenImpl k : list){
-                        if (k.getHersteller().equals(h)){
-                            cakeNumber++;
+
+                        for (KuchenImpl k : list){
+                            if (k.getHersteller().equals(h)){
+                                cakeNumber++;
+                            }
                         }
-                    }
-                    System.out.println(h.getName() + ": " + cakeNumber + " Kuchen");
+                        System.out.println(h.getName() + ": " + cakeNumber + " Kuchen");
+
                 }
                 break;
             case "6":
+                System.out.printf("Alle vorhandenen: i\n" +
+                                "Alle nicht vorhandenen: e\n");
+                char c = s.next().charAt(0);
+                if (c == 'i' || c == 'e'){
+                    Set<Allergen> allergen = model.auflistenAllergene(c);
+                    System.out.println(allergen);
+                }
+                else {
+                    System.out.println("Not a valid choice");
+                }
                 break;
             default:
                 System.out.println("Not a valid choice");
@@ -160,13 +171,56 @@ public class Console {
     }
 
 
-    //input: id -> setInspektionsdatum(new Date())?
+    //input: id -> setInspektionsdatum(new Date())? | wie ohne setInspektionsdatum?
+    //Eventuell unter anderen Namen: nextInspektion || lastInspection?
     public void update(Scanner s){
-
+        s.nextLine();
+        System.out.println("Gib Fachnummer ein:");
+        int id = s.nextInt();
+        boolean worked = model.bearbeiten(id, new Date());
+        if (!worked){
+            System.out.println("ID does not exist");
+        }
+        else {
+            System.out.println("Inspection date updated");
+        }
     }
 
     //input = Integer: Kuchen löschen, = Name: Hersteller löschen
     public void delete(Scanner s){
+
+        System.out.println("Gib Hersteller oder Fachnummer ein:");
+        
+        try {
+            s.nextLine();
+            var input = s.nextLine();
+            if (input.matches("[0-9]+")){
+                int id = Integer.parseInt(input);
+                boolean worked = model.loeschen(id);
+                if (!worked){
+                    System.out.println("ID does not exist");
+                }
+                else {
+                    System.out.println("Kuchen deleted");
+                }
+            } else if (input.matches("[a-zA-Z]+")) {
+                boolean worked = model.loeschen(input);
+                if (!worked){
+                    System.out.println("Hersteller does not exist");
+                }
+                else {
+                    System.out.println("Hersteller deleted");
+                }
+                
+            }
+            else {
+                System.out.println("Not a valid choice");
+            }
+
+
+        }catch (NumberFormatException e){
+            System.out.println("Not a valid choice");
+        }
 
     }
 }

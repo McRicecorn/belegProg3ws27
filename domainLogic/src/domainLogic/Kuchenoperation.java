@@ -139,16 +139,22 @@ public class Kuchenoperation {
     }
 
     public Set<Allergen> auflistenAllergene(char c) {
-        final Set<Allergen> allergen = new HashSet<>();
+        Set<Allergen> allergen = new HashSet<>();
 
-        if (c == 'i') { //vorhanden
-            for (KuchenImpl k: kuchenMap.values().iterator().next().values()) {
-                allergen.addAll(k.getAllergene());
+        if (c == 'i') {
+            for (Map<Sorten, KuchenImpl> cakeMap : kuchenMap.values()) {
+                for (KuchenImpl k : cakeMap.values()) {
+                    allergen.addAll(k.getAllergene());
+                }
             }
-        } else if (c =='e') { //nicht vorhanden
-            for (KuchenImpl k: kuchenMap.values().iterator().next().values()) {
-                allergen.addAll(Arrays.asList(Allergen.values()));
-                allergen.removeAll(k.getAllergene());
+
+        } else if (c == 'e') {
+            allergen.addAll(Arrays.asList(Allergen.values()));
+
+            for (Map<Sorten, KuchenImpl> cakeMap : kuchenMap.values()) {
+                for (KuchenImpl k : cakeMap.values()) {
+                    allergen.removeAll(k.getAllergene());
+                }
             }
         }
 
@@ -180,6 +186,25 @@ public class Kuchenoperation {
             return true;
         }
         return false;
+    }
+
+    public boolean loeschen(String hersteller) {
+
+        if (hersteller == null || !herstellerSet.containsKey(hersteller)) {
+            return false;
+        }
+
+        for (Integer id : new ArrayList<>(kuchenMap.keySet())) {
+            KuchenImpl k = kuchenMap.get(id).values().iterator().next();
+
+            if (k.getHersteller().getName().equals(hersteller)) {
+                kuchenMap.remove(id);
+                openIds.add(id);
+            }
+        }
+
+        herstellerSet.remove(hersteller);
+        return true;
     }
 
     //Hersteller löschen - verknüpfte Kuchen löschen

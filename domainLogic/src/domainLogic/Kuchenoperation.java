@@ -13,7 +13,7 @@ public class Kuchenoperation {
 
 
     //3Listen
-    Map<Integer, KuchenImpl> kuchenMap = new HashMap<>();
+    Map<Integer, Map<Sorten,KuchenImpl>> kuchenMap = new HashMap<>();
     HashMap<String, Hersteller> herstellerSet = new HashMap<>();
     int arrayCounter = 1;
     ArrayList<Integer> openIds = new ArrayList<>();
@@ -21,11 +21,11 @@ public class Kuchenoperation {
     //Einfügen
     //Statt spezifisch kremsorte obstsorte/ mainsorte extrasorte
     //optionale Werte = inspektionsdatum, Krem -& Obstsorte???
-    public Integer einfuegen(Sorten sorte, String hersteller,BigDecimal preis,Integer naehrwert,Duration haltbarkeit, Collection<Allergen> allergen,
+    public Integer einfuegen(Sorten sorte, String hersteller,BigDecimal preis,int naehrwert,Duration haltbarkeit, Collection<Allergen> allergen,
                              Date inspektionsdatum,
                              String mainsorte, String extrasorte) {
         if( sorte == null || hersteller == null|| hersteller.isBlank() || !herstellerSet.containsKey(hersteller) || allergen == null || naehrwert <= 0 || haltbarkeit == null|| haltbarkeit.isNegative()|| haltbarkeit.isZero() ||
-            preis.compareTo(BigDecimal.ZERO) <= 0 || inspektionsdatum == null || mainsorte == null){
+            preis == null||preis.compareTo(BigDecimal.ZERO) <= 0 || inspektionsdatum == null || mainsorte == null){
             return null;
         }
         Hersteller hersteller1 = herstellerSet.get(hersteller);
@@ -45,7 +45,7 @@ public class Kuchenoperation {
                 }
                 KuchenImpl kuchen = new KremkuchenImpl(mainsorte, hersteller1, allergen, naehrwert, haltbarkeit, preis, inspektionsdatum, kuchenIdKrem);
 
-                kuchenMap.put(kuchenIdKrem, kuchen);
+                kuchenMap.put(kuchenIdKrem, Map.of(sorte,kuchen));
 
                 return kuchenIdKrem;
 
@@ -62,11 +62,11 @@ public class Kuchenoperation {
                 }
                 KuchenImpl obstkuchen = new ObstkuchenImpl(mainsorte, hersteller1, allergen, naehrwert, haltbarkeit, preis, inspektionsdatum, kuchenIdObst);
 
-                kuchenMap.put(kuchenIdObst, obstkuchen);
+                kuchenMap.put(kuchenIdObst,Map.of(sorte, obstkuchen));
                 return kuchenIdObst;
 
             case Obsttorte:
-                if(extrasorte == null) {
+                if(extrasorte.isBlank()) {
                     return null;
                 }
                 int kuchenIdTorte;
@@ -80,7 +80,7 @@ public class Kuchenoperation {
                 }
                 KuchenImpl obsttorte = new ObsttorteImpl( extrasorte, mainsorte, hersteller1, allergen, naehrwert, haltbarkeit, preis, inspektionsdatum, kuchenIdTorte);
 
-                kuchenMap.put(kuchenIdTorte, obsttorte);
+                kuchenMap.put(kuchenIdTorte, Map.of(sorte,obsttorte));
                 return kuchenIdTorte;
 
             default:
@@ -101,15 +101,15 @@ public class Kuchenoperation {
 
     //READ
     //auflisten Hersteller nötig
-    public KuchenImpl[] auflisten2(){
-
-
-
+    public KuchenImpl[] auflisten2() {
         KuchenImpl[] allCakeList = new KuchenImpl[kuchenMap.size()];
         int i = 0;
-        for (KuchenImpl kuchen : kuchenMap.values()) {
-            allCakeList[i] = kuchen;
-            i++;
+
+        for (Map<Sorten, KuchenImpl> cakeMap : kuchenMap.values()) {
+            for (KuchenImpl kuchen : cakeMap.values()) {
+                allCakeList[i] = kuchen;
+                i++;
+            }
         }
 
         return allCakeList;
@@ -117,21 +117,11 @@ public class Kuchenoperation {
 
     public List<KuchenImpl> auflisten2(Sorten sorte) {
         if(sorte == null)
-            return null;
-        ArrayList<KuchenImpl> result = new ArrayList<>();
+            return new ArrayList<>();
+        final ArrayList<KuchenImpl> result = new ArrayList<>();
 
-        for (KuchenImpl cake : kuchenMap.values()) {
-            switch (sorte) {
-                case Kremkuchen -> {
-                    if (cake instanceof KremkuchenImpl) result.add(cake);
-                }
-                case Obstkuchen -> {
-                    if (cake instanceof ObstkuchenImpl) result.add(cake);
-                }
-                case Obsttorte -> {
-                    if (cake instanceof ObsttorteImpl) result.add(cake);
-                }
-            }
+        for (Map<Sorten, KuchenImpl> cakeMap : kuchenMap.values()) {
+            if (cakeMap.containsKey(sorte)) result.add(cakeMap.get(sorte));
         }
 
         return result;
@@ -148,15 +138,34 @@ public class Kuchenoperation {
         return hersteller;
     }
 
+    public Set<Allergen> auflistenAllergene(char c) {
+        final Set<Allergen> allergen = new HashSet<>();
+
+        if (c == 'i') { //vorhanden
+            for (KuchenImpl k: kuchenMap.values().iterator().next().values()) {
+                allergen.addAll(k.getAllergene());
+            }
+        } else if (c =='e') { //nicht vorhanden
+            for (KuchenImpl k: kuchenMap.values().iterator().next().values()) {
+                allergen.addAll(Arrays.asList(Allergen.values()));
+                allergen.removeAll(k.getAllergene());
+            }
+        }
+
+        return allergen;
+    }
+
     //Bearbeiten (Inspektionsdatum)
     //Muss noch Kuchen ersetzen
     public boolean bearbeiten(int id, Date inspektionsdatum) {
         if (inspektionsdatum != null && id > 0 && kuchenMap.containsKey(id)) {
-            KuchenImpl kuchen = kuchenMap.get(id);
+            KuchenImpl kuchen = kuchenMap.get(id).values().iterator().next();
 
+            if (kuchen.getInspektionsdatum().before(inspektionsdatum)) {
                 kuchen.setInspektionsdatum(inspektionsdatum);
 
                 return true;
+            }
 
         }
 
@@ -176,7 +185,7 @@ public class Kuchenoperation {
     //Hersteller löschen - verknüpfte Kuchen löschen
     static void main() {
         Sorten sorte = Sorten.Kremkuchen;
-        boolean works = (sorte.equals("KREMKUCHEN"));
+        boolean works = (sorte.equals(Sorten.valueOf("KREMKUCHEN")));
         System.out.println(works);
     }
 

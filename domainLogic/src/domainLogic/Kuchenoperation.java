@@ -1,15 +1,14 @@
 package domainLogic;
 
+import EventSystem.Subjekt;
 import kuchen.Allergen;
-import kuchen.Kuchen;
 import verwaltung.Hersteller;
-import verwaltung.Verkaufsobjekt;
 
 import java.math.BigDecimal;
 import java.time.Duration;
 import java.util.*;
 
-public class Kuchenoperation {
+public class Kuchenoperation extends Subjekt {
 
 
     //3Listen
@@ -18,14 +17,22 @@ public class Kuchenoperation {
     int arrayCounter = 1;
     ArrayList<Integer> openIds = new ArrayList<>();
 
+    int capacity = Integer.MAX_VALUE;
+
+    public Kuchenoperation(){
+    }
+    public Kuchenoperation(int capacity){
+        this.capacity = capacity;
+    }
+
     //Einfügen
     //Statt spezifisch kremsorte obstsorte/ mainsorte extrasorte
     //optionale Werte = inspektionsdatum, Krem -& Obstsorte???
     public Integer einfuegen(Sorten sorte, String hersteller,BigDecimal preis,int naehrwert,Duration haltbarkeit, Collection<Allergen> allergen,
                              Date inspektionsdatum,
                              String mainsorte, String extrasorte) {
-        if( sorte == null || hersteller == null|| hersteller.isBlank() || !herstellerSet.containsKey(hersteller) || allergen == null || naehrwert <= 0 || haltbarkeit == null|| haltbarkeit.isNegative()|| haltbarkeit.isZero() ||
-            preis == null||preis.compareTo(BigDecimal.ZERO) <= 0 || inspektionsdatum == null || mainsorte == null){
+        if( capacity <= kuchenMap.size() || sorte == null || hersteller == null|| hersteller.isBlank() || !herstellerSet.containsKey(hersteller) || allergen == null || naehrwert <= 0 || haltbarkeit == null|| haltbarkeit.isNegative()|| haltbarkeit.isZero() ||
+            preis == null||preis.compareTo(BigDecimal.ZERO) <= 0 || inspektionsdatum == null || mainsorte == null ){
             return null;
         }
         Hersteller hersteller1 = herstellerSet.get(hersteller);
@@ -47,6 +54,7 @@ public class Kuchenoperation {
 
                 kuchenMap.put(kuchenIdKrem, Map.of(sorte,kuchen));
 
+                notifyObservers();
                 return kuchenIdKrem;
 
             case Obstkuchen:
@@ -63,6 +71,7 @@ public class Kuchenoperation {
                 KuchenImpl obstkuchen = new ObstkuchenImpl(mainsorte, hersteller1, allergen, naehrwert, haltbarkeit, preis, inspektionsdatum, kuchenIdObst);
 
                 kuchenMap.put(kuchenIdObst,Map.of(sorte, obstkuchen));
+                notifyObservers();
                 return kuchenIdObst;
 
             case Obsttorte:
@@ -81,6 +90,7 @@ public class Kuchenoperation {
                 KuchenImpl obsttorte = new ObsttorteImpl( extrasorte, mainsorte, hersteller1, allergen, naehrwert, haltbarkeit, preis, inspektionsdatum, kuchenIdTorte);
 
                 kuchenMap.put(kuchenIdTorte, Map.of(sorte,obsttorte));
+                notifyObservers();
                 return kuchenIdTorte;
 
             default:
@@ -161,6 +171,11 @@ public class Kuchenoperation {
         return allergen;
     }
 
+    public int getCapacity(){
+        return capacity;
+    }
+
+
     //Bearbeiten (Inspektionsdatum)
     //Muss noch Kuchen ersetzen
     public boolean bearbeiten(int id, Date inspektionsdatum) {
@@ -169,6 +184,7 @@ public class Kuchenoperation {
 
             if (kuchen.getInspektionsdatum().before(inspektionsdatum)) {
                 kuchen.setInspektionsdatum(inspektionsdatum);
+
 
                 return true;
             }
@@ -180,9 +196,10 @@ public class Kuchenoperation {
 
     //Löschen
     public boolean loeschen(int id) {
-        if (id > 0 && kuchenMap.containsKey(id)) {
+        if (id > 0 && kuchenMap.containsKey(id) && capacity > 0) {
             kuchenMap.remove(id);
             openIds.add(id);
+            notifyObservers();
             return true;
         }
         return false;
@@ -190,7 +207,7 @@ public class Kuchenoperation {
 
     public boolean loeschen(String hersteller) {
 
-        if (hersteller == null || !herstellerSet.containsKey(hersteller)) {
+        if (hersteller == null || !herstellerSet.containsKey(hersteller) || capacity == 0) {
             return false;
         }
 
@@ -204,6 +221,7 @@ public class Kuchenoperation {
         }
 
         herstellerSet.remove(hersteller);
+        notifyObservers();
         return true;
     }
 

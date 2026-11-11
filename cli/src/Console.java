@@ -19,12 +19,12 @@ public class Console {
                 System.out.println("enter command:");//view-Funktionalität
                 String command = s.hasNext() ? s.next() : "x";
                 switch (command.toUpperCase()){
-                    case "ADD" -> add(s);
-                    case "READ" -> read(s);
-                    case "EXIT" -> System.exit(0);
-                    case "ERROR" -> System.out.println("incorrect command syntax");
-                    case "UPDATE" -> update(s);
-                    case "DELETE" -> delete(s);
+                    case "c" -> add(s);
+                    case "r" -> read(s);
+                    case "x" -> System.exit(0);
+                    case "u" -> update(s);
+                    case "d" -> delete(s);
+                    default -> System.out.println("incorrect command syntax");
                 }
             }while(true);
         }
@@ -174,16 +174,22 @@ public class Console {
     //input: id -> setInspektionsdatum(new Date())? | wie ohne setInspektionsdatum?
     //Eventuell unter anderen Namen: nextInspektion || lastInspection?
     public void update(Scanner s){
-        s.nextLine();
+
         System.out.println("Gib Fachnummer ein:");
-        int id = s.nextInt();
-        boolean worked = model.bearbeiten(id, new Date());
-        if (!worked){
-            System.out.println("ID does not exist");
+        try {
+            s.nextLine();
+            int id = s.nextInt();
+            boolean worked = model.bearbeiten(id, new Date());
+            if (!worked){
+                System.out.println("ID does not exist");
+            }
+            else {
+                System.out.println("Inspection date updated");
+            }
+        }catch (InputMismatchException e){
+            System.out.println("Input was not an integer");
         }
-        else {
-            System.out.println("Inspection date updated");
-        }
+
     }
 
     //input = Integer: Kuchen löschen, = Name: Hersteller löschen

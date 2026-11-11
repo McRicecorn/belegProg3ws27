@@ -1,7 +1,7 @@
 package domainLogic;
 
 import kuchen.Allergen;
-import kuchen.Kuchen;
+import kuchen.Sorten;
 import org.junit.jupiter.api.*;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.ValueSource;
@@ -414,16 +414,6 @@ class KuchenoperationTest {
     @Nested
     class bearbeitenTest{
 
-        @Test
-        void bearbeiten_datumNull(){
-            KuchenImpl kuchen = mock(KuchenImpl.class);
-            when(kuchen.getFachnummer()).thenReturn(1);
-            when(kuchen.getInspektionsdatum()).thenReturn(new Date());
-
-            boolean worked = kuchenoperation.bearbeiten(kuchen.getFachnummer(), null);
-
-            assertFalse(worked);
-        }
 
         @ParameterizedTest
         @ValueSource(ints = {-1, 999,-999})
@@ -431,32 +421,24 @@ class KuchenoperationTest {
             KuchenImpl kuchen = mock(KuchenImpl.class);
             when(kuchen.getFachnummer()).thenReturn(1);
 
-            boolean worked = kuchenoperation.bearbeiten(value, new Date());
+            boolean worked = kuchenoperation.bearbeiten(value);
 
             assertFalse(worked);
         }
-        @Test
-        void bearbeiten_idNotValid(){
-            KuchenImpl kuchen = mock(KuchenImpl.class);
-            when(kuchen.getFachnummer()).thenReturn(1);
 
-            boolean worked = kuchenoperation.bearbeiten(-1, new Date());
-
-            assertFalse(worked);
-        }
 
         @Test
         void bearbeiten_datumValid(){
             Integer fach = kuchenoperation.einfuegen(Sorten.Kremkuchen, hersteller, preis,naehrwert, haltbarkeit,allergenen,   inspektionsdatum, kremsorte, obstsorte);
 
-            boolean worked = kuchenoperation.bearbeiten(fach, new Date());
+            boolean worked = kuchenoperation.bearbeiten(fach);
 
             assertTrue(worked);
         }
 
         @Test
         void bearbeiten_nullValue(){
-            boolean worked = kuchenoperation.bearbeiten(1, new Date());
+            boolean worked = kuchenoperation.bearbeiten(1);
 
             assertFalse(worked);
         }

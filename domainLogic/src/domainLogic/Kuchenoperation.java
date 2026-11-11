@@ -2,6 +2,7 @@ package domainLogic;
 
 import EventSystem.Subjekt;
 import kuchen.Allergen;
+import kuchen.Sorten;
 import verwaltung.Hersteller;
 
 import java.math.BigDecimal;
@@ -178,16 +179,15 @@ public class Kuchenoperation extends Subjekt {
 
     //Bearbeiten (Inspektionsdatum)
     //Muss noch Kuchen ersetzen
-    public boolean bearbeiten(int id, Date inspektionsdatum) {
-        if (inspektionsdatum != null && id > 0 && kuchenMap.containsKey(id)) {
+    public boolean bearbeiten(int id) {
+        if (id > 0 && kuchenMap.containsKey(id)) {
             KuchenImpl kuchen = kuchenMap.get(id).values().iterator().next();
 
-            if (kuchen.getInspektionsdatum().before(inspektionsdatum)) {
-                kuchen.setInspektionsdatum(inspektionsdatum);
 
 
+            kuchen.setInspektionsdatum(new Date());
                 return true;
-            }
+
 
         }
 

@@ -1,3 +1,5 @@
+package cli.ObserverCollection;
+
 import EventSystem.Observer;
 import domainLogic.Kuchenoperation;
 import kuchen.Allergen;

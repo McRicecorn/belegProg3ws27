@@ -23,7 +23,7 @@ public class KremkuchenImpl extends KuchenImpl implements kuchen.Kremkuchen{
     private Date inspektionsdatum;
     private int fachnummer;
 
-    public KremkuchenImpl(String kremsorte, Hersteller hersteller, Collection<Allergen> allergene, int naehrwert, Duration haltbarkeit, BigDecimal preis, Date inspektionsdatum, int fachnummer) {
+    public KremkuchenImpl(String kremsorte, Hersteller hersteller, Collection<Allergen> allergene, int naehrwert, Duration haltbarkeit, BigDecimal preis,  int fachnummer) {
         super();
         this.kremsorte = kremsorte;
         this.hersteller = hersteller;
@@ -31,7 +31,7 @@ public class KremkuchenImpl extends KuchenImpl implements kuchen.Kremkuchen{
         this.naehrwert = naehrwert;
         this.haltbarkeit = haltbarkeit;
         this.preis = preis;
-        this.inspektionsdatum = inspektionsdatum;
+        this.inspektionsdatum = new Date();
         this.fachnummer = fachnummer;
     }
 
@@ -76,6 +76,8 @@ public class KremkuchenImpl extends KuchenImpl implements kuchen.Kremkuchen{
     public int getFachnummer() {
         return fachnummer;
     }
+
+
 
 
 

@@ -23,7 +23,7 @@ public class ObstkuchenImpl extends KuchenImpl implements kuchen.Obstkuchen {
     private Date inspektionsdatum;
     private int fachnummer;
 
-    public ObstkuchenImpl(String Obstsorte, Hersteller hersteller, Collection<Allergen> allergene, int naehrwert, Duration haltbarkeit, BigDecimal preis, Date inspektionsdatum, int fachnummer) {
+    public ObstkuchenImpl(String Obstsorte, Hersteller hersteller, Collection<Allergen> allergene, int naehrwert, Duration haltbarkeit, BigDecimal preis,  int fachnummer) {
         super();
         this.Obstsorte = Obstsorte;
         this.hersteller = hersteller;
@@ -31,7 +31,7 @@ public class ObstkuchenImpl extends KuchenImpl implements kuchen.Obstkuchen {
         this.naehrwert = naehrwert;
         this.haltbarkeit = haltbarkeit;
         this.preis = preis;
-        this.inspektionsdatum = inspektionsdatum;
+        this.inspektionsdatum = new Date();
         this.fachnummer = fachnummer;
 
     }

@@ -1,4 +1,4 @@
-package EventSystem.Events;
+package EventSystem.Events.Hersteller;
 
 
 import EventSystem.EventObject;

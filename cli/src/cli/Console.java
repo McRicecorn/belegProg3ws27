@@ -1,7 +1,12 @@
 package cli;
 
-import EventSystem.Events.AddHerstellerEvent;
+import EventSystem.Events.DeleteKuchenEvent;
+import EventSystem.Events.Hersteller.AddHerstellerEvent;
 import EventSystem.Events.AddKuchenEvent;
+import EventSystem.Events.Hersteller.DeleteHerstellerEvent;
+import EventSystem.Events.ReadKuchenEvent;
+import EventSystem.Events.UpdateKuchenEvent;
+import EventSystem.ReadChoices;
 import cli.HandlerCollection.CakeEventHandler;
 import domainLogic.KuchenImpl;
 import domainLogic.Kuchenoperation;
@@ -15,10 +20,9 @@ import java.util.*;
 
 
 public class Console {
-    private final Kuchenoperation model;
-    private CakeEventHandler addHerstellerHandler, addKuchenHandler;
+    private CakeEventHandler addHerstellerHandler, addKuchenHandler, deleteHerstellerHandler, deleteKuchenHandler, updateKuchenHandler, readKuchenHandler;
 
-    public Console(Kuchenoperation model){ this.model=model; }
+    public Console(){ }
 
     public void execute(){
         try(Scanner s=new Scanner(System.in)){
@@ -45,6 +49,22 @@ public class Console {
 
     public void setAddKuchenHandler(CakeEventHandler addKuchenHandler) {
         this.addKuchenHandler = addKuchenHandler;
+    }
+
+    public void setDeleteHerstellerHandler(CakeEventHandler deleteHerstellerHandler) {
+        this.deleteHerstellerHandler = deleteHerstellerHandler;
+    }
+
+    public void setDeleteKuchenHandler(CakeEventHandler deleteKuchenHandler) {
+        this.deleteKuchenHandler = deleteKuchenHandler;
+    }
+
+    public void setUpdateKuchenHandler(CakeEventHandler updateKuchenHandler) {
+        this.updateKuchenHandler = updateKuchenHandler;
+    }
+
+    public void setReadKuchenHandler(CakeEventHandler readKuchenHandler) {
+        this.readKuchenHandler = readKuchenHandler;
     }
 
     // Herstellername - Hersteller wird erstellt
@@ -92,6 +112,9 @@ public class Console {
 
     public void read(Scanner s) {
 
+
+        if (readKuchenHandler != null) {
+
         System.out.println("""
                 Welche Liste möchtest du bekommen?
                 1. Kremkuchenliste
@@ -103,78 +126,40 @@ public class Console {
         String chosenList = s.next();
 
         List<KuchenImpl> list;
+        ReadKuchenEvent event;
         switch (chosenList){
             case "1":
-                list = model.auflisten2(Sorten.Kremkuchen);
-                for (KuchenImpl k : list){
-                    System.out.println(
-                            """
-                                    Fachnummer: %d
-                                    Inspektionsdatum: %s
-                                    Haltbarkeit in Sekunden: %se
-                                    """.formatted(k.getFachnummer(),  k.getInspektionsdatum(),k.getHaltbarkeit().getSeconds())
-                    );
-                }
+                event = new ReadKuchenEvent(this, ReadChoices.Kremkuchen);
+                readKuchenHandler.handle(event);
+
                 break;
             case "2":
-                list = model.auflisten2(Sorten.Obstkuchen);
-                for (KuchenImpl k : list){
-                    System.out.println(
-                            """
-                                    Fachnummer: %d
-                                    Inspektionsdatum: %s
-                                    Haltbarkeit in Sekunden: %se
-                                    """.formatted(k.getFachnummer(),  k.getInspektionsdatum(),k.getHaltbarkeit().getSeconds())
-                    );
-                }
+                event = new ReadKuchenEvent(this, ReadChoices.Obstkuchen);
+                readKuchenHandler.handle(event);
                 break;
             case "3":
-                list = model.auflisten2(Sorten.Obsttorte);
-                for (KuchenImpl k : list){
-                    System.out.println(
-                            """
-                                    Fachnummer: %d
-                                    Inspektionsdatum: %s
-                                    Haltbarkeit in Sekunden: %se
-                                    """.formatted(k.getFachnummer(),  k.getInspektionsdatum(),k.getHaltbarkeit().getSeconds())
-                    );
-                }
+                event = new ReadKuchenEvent(this, ReadChoices.Obsttorte);
+                readKuchenHandler.handle(event);
                 break;
             case "4":
-                list = List.of(model.auflisten2());
-                for (KuchenImpl k : list){
-                    System.out.println(
-                            """
-                                    Fachnummer: %d
-                                    Inspektionsdatum: %s
-                                    Haltbarkeit in Sekunden: %se
-                                    """.formatted(k.getFachnummer(),  k.getInspektionsdatum(),k.getHaltbarkeit().getSeconds())
-                    );
-                }
+                event = new ReadKuchenEvent(this, ReadChoices.AlleKuchen);
+                readKuchenHandler.handle(event);
                 break;
             case "5":
-                List<Hersteller> listHersteller;
-                listHersteller = List.of(model.auflistenHerstelller());
-                list = List.of(model.auflisten2());
-                for (Hersteller h : listHersteller){
-                    long cakeNumber = 0;
-
-                        for (KuchenImpl k : list){
-                            if (k.getHersteller().equals(h)){
-                                cakeNumber++;
-                            }
-                        }
-                        System.out.println(h.getName() + ": " + cakeNumber + " Kuchen");
-
-                }
+                event = new ReadKuchenEvent(this, ReadChoices.Hersteller);
+                readKuchenHandler.handle(event);
                 break;
             case "6":
-                System.out.printf("Alle vorhandenen: i\n" +
+                System.out.println("Alle vorhandenen: i\n" +
                                 "Alle nicht vorhandenen: e\n");
                 char c = s.next().charAt(0);
-                if (c == 'i' || c == 'e'){
-                    Set<Allergen> allergen = model.auflistenAllergene(c);
-                    System.out.println(allergen);
+                if (c == 'i' ){
+                    event = new ReadKuchenEvent(this, ReadChoices.AlleregeneI);
+                    readKuchenHandler.handle(event);
+                }
+                else if (c == 'e'){
+                    event = new ReadKuchenEvent(this, ReadChoices.AllergeneE);
+                    readKuchenHandler.handle(event);
                 }
                 else {
                     System.out.println("Not a valid choice");
@@ -183,25 +168,23 @@ public class Console {
             default:
                 System.out.println("Not a valid choice");
         }
-
+        }else {
+            System.out.println("Handler is null");
+        }
 
     }
 
 
-    //input: id -> setInspektionsdatum(new Date())? | wie ohne setInspektionsdatum?
-    //Eventuell unter anderen Namen: nextInspektion || lastInspection?
+
     public void update(Scanner s){
 
         System.out.println("Gib Fachnummer ein:");
         try {
             s.nextLine();
             int id = s.nextInt();
-            boolean worked = model.bearbeiten(id);
-            if (!worked){
-                System.out.println("ID does not exist");
-            }
-            else {
-                System.out.println("Inspection date updated");
+            if (updateKuchenHandler != null){
+                UpdateKuchenEvent event = new UpdateKuchenEvent(this,id);
+                updateKuchenHandler.handle(event);
             }
         }catch (InputMismatchException e){
             System.out.println("Input was not an integer");
@@ -219,21 +202,18 @@ public class Console {
             var input = s.nextLine();
             if (input.matches("[0-9]+")){
                 int id = Integer.parseInt(input);
-                boolean worked = model.loeschen(id);
-                if (!worked){
-                    System.out.println("ID does not exist");
+
+                if (deleteKuchenHandler != null){
+                DeleteKuchenEvent event = new DeleteKuchenEvent(this,id);
+                deleteKuchenHandler.handle(event);
                 }
-                else {
-                    System.out.println("Kuchen deleted");
-                }
+
             } else if (input.matches("[a-zA-Z]+")) {
-                boolean worked = model.loeschen(input);
-                if (!worked){
-                    System.out.println("Hersteller does not exist");
+                if (deleteHerstellerHandler != null){
+                    DeleteHerstellerEvent event = new DeleteHerstellerEvent(this,input);
+                    deleteHerstellerHandler.handle(event);
                 }
-                else {
-                    System.out.println("Hersteller deleted");
-                }
+
                 
             }
             else {

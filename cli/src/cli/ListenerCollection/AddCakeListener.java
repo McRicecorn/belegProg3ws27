@@ -1,10 +1,8 @@
 package cli.ListenerCollection;
 
 import EventSystem.CakeEventListener;
-import EventSystem.EventObject;
 import EventSystem.Events.AddKuchenEvent;
 import domainLogic.Kuchenoperation;
-import EventSystem.Events.AddHerstellerEvent;
 
 public class AddCakeListener implements CakeEventListener<AddKuchenEvent> {
     private Kuchenoperation kuchenoperation;

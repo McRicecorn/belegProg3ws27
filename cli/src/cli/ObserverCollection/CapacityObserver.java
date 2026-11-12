@@ -19,7 +19,7 @@ public class CapacityObserver implements Observer {
 
         int usedCapacity = kuchenoperation.auflisten2().length;
 
-        if (!notified && (capacity / 100 * usedCapacity > 90)) {
+        if (!notified && ((double) usedCapacity / capacity) >= 0.9) {
             System.out.println("More than 90% capacity has been used");
             notified = true;
         }

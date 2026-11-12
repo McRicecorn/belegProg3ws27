@@ -1,7 +1,6 @@
 package cli.HandlerCollection;
 
 import EventSystem.EventObject;
-import EventSystem.Events.AddHerstellerEvent;
 import EventSystem.CakeEventListener;
 
 import java.util.LinkedList;
@@ -18,7 +17,6 @@ public class CakeEventHandler {
         this.listenerList.remove(listener);
     }
     public void handle(EventObject event){
-        System.out.println("got here");
         for (CakeEventListener listener : listenerList) listener.onCakeEvent(event);
     }
 }

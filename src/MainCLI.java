@@ -1,15 +1,25 @@
 import cli.Console;
-import cli.HandlerCollection.AddHerstellerEventHandler;
+import cli.HandlerCollection.DeleteKuchenEventHandler;
+import cli.HandlerCollection.Hersteller.AddHerstellerEventHandler;
 import cli.HandlerCollection.AddKuchenEventHandler;
-import cli.ListenerCollection.AddCakeListener;
-import cli.ListenerCollection.AddHerstellerListener;
+import cli.HandlerCollection.Hersteller.DeleteHerstellerEventHandler;
+import cli.HandlerCollection.ReadKuchenEventHandler;
+import cli.HandlerCollection.UpdateKuchenEventHandler;
+import cli.ListenerCollection.*;
+import cli.ObserverCollection.AllergenenObserver;
+import cli.ObserverCollection.CapacityObserver;
 import domainLogic.Kuchenoperation;
 
 public class MainCLI {
 
     static void main() {
-        Kuchenoperation model = new Kuchenoperation();
-        Console console = new Console(model);
+        Kuchenoperation model = new Kuchenoperation(2);
+        Console console = new Console();
+
+        AllergenenObserver allergenenObserver = new AllergenenObserver(model);
+        CapacityObserver capacityObserver = new CapacityObserver(model);
+        model.attach(capacityObserver);
+        model.attach(allergenenObserver);
 
         AddCakeListener addCakeListener = new AddCakeListener(model);
         AddHerstellerListener addHerstellerListener = new AddHerstellerListener(model);
@@ -20,8 +30,29 @@ public class MainCLI {
         AddKuchenEventHandler addCakeHandler = new AddKuchenEventHandler();
         addCakeHandler.add(addCakeListener);
 
-        console.setAddKuchenHandler(addCakeHandler);
+        DeleteHerstellerEventHandler deleteHerstellerEventHandler = new DeleteHerstellerEventHandler();
 
+        DeleteHerstellerListener deleteHerstellerListener = new DeleteHerstellerListener(model);
+        deleteHerstellerEventHandler.add(deleteHerstellerListener);
+
+        DeleteKuchenEventHandler deleteKuchenEventHandler = new DeleteKuchenEventHandler();
+        DeleteKuchenListener deleteKuchenListener = new DeleteKuchenListener(model);
+        deleteKuchenEventHandler.add(deleteKuchenListener);
+
+        UpdateKuchenEventHandler updateKuchenEventHandler = new UpdateKuchenEventHandler();
+        UpdateKuchenListener updateKuchenListener = new UpdateKuchenListener(model);
+        updateKuchenEventHandler.add(updateKuchenListener);
+
+        ReadKuchenEventHandler readKuchenEventHandler = new ReadKuchenEventHandler();
+        ReadKuchenListener readKuchenListener = new ReadKuchenListener(model);
+        readKuchenEventHandler.add(readKuchenListener);
+
+
+        console.setReadKuchenHandler(readKuchenEventHandler);
+        console.setUpdateKuchenHandler(updateKuchenEventHandler);
+        console.setDeleteKuchenHandler(deleteKuchenEventHandler);
+        console.setDeleteHerstellerHandler(deleteHerstellerEventHandler);
+        console.setAddKuchenHandler(addCakeHandler);
         console.setAddHerstellerHandler(addHandler);
 
 

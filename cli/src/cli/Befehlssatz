@@ -1,5 +1,5 @@
 ### Befehlssatz
-
+#start eines jeden Commandos
 - :c Wechsel in den Einfügemodus
 - :r Wechsel in den Anzeigemodus
 - :u Wechsel in den Änderungsmodus
@@ -10,12 +10,19 @@
 Einfügemodus:
 
 - \[H-Name\] fügt eine Hersteller\*in ein
-- \[Kuchensorte\] \[H-Name\] \[Preis\] \[Nährwert\] \[Haltbarkeit\] \[kommaseparierte Allergene, einzelnes Komma für keine\] \[\[Obstsorte\]\] \[\[Kremsorte\]\] fügt einen Kuchen ein. Bei keiner Angabe für die optionalen Parameter sind default-Werte zu vergeben. Beispiele:
+- \[Kuchensorte\] \[H-Name\] \[Preis\] \[Nährwert\] \[Haltbarkeit\] \[kommaseparierte Allergene, einzelnes Komma für keine\] \[\[Obstsorte\]\] \[\[Kremsorte\]\] fügt einen Kuchen ein. Beispiele:
   - Kremkuchen Alice 4,50 386 36 Gluten,Erdnuss Butter
   - Obsttorte Bob 7,50 632 24 Gluten Apfel Sahne
 
 Anzeigemodus:
-
+- Auswahl:
+                1. Kremkuchenliste
+                2. Obstkuchenliste
+                3. Obsttortenliste
+                4. Alle Kuchen
+                5. Herstellerliste
+                6. Allergene
+                    - i oder e
 - hersteller Anzeige der Hersteller\*innen mit der Anzahl der Kuchen
 - kuchen \[\[Kuchensorte\]\] Anzeige der Kuchen - ggf. gefiltert nach Kuchensorte - mit Fachnummer, Inspektionsdatum und verbleibender Haltbarkeit in Sekunden. Die verbleibende Haltbarkeit ergibt sich aus der Differenz zwischen der definierten Haltbarkeit des Kuchens und der Zeit, die seit dem Einfügen (Einfügedatum) vergangen ist. Diese Darstellung muss nur so aktuell wie der letzte Abruf sein.
 - allergene \[enthalten(i)/nicht enthalten(e)\] Anzeige der vorhandenen bzw. nicht vorhandenen Allergene

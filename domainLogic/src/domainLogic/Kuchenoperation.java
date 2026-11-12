@@ -30,10 +30,9 @@ public class Kuchenoperation extends Subjekt {
     //Statt spezifisch kremsorte obstsorte/ mainsorte extrasorte
     //optionale Werte = inspektionsdatum, Krem -& Obstsorte???
     public Integer einfuegen(Sorten sorte, String hersteller,BigDecimal preis,int naehrwert,Duration haltbarkeit, Collection<Allergen> allergen,
-                             Date inspektionsdatum,
                              String mainsorte, String extrasorte) {
         if( capacity <= kuchenMap.size() || sorte == null || hersteller == null|| hersteller.isBlank() || !herstellerSet.containsKey(hersteller) || allergen == null || naehrwert <= 0 || haltbarkeit == null|| haltbarkeit.isNegative()|| haltbarkeit.isZero() ||
-            preis == null||preis.compareTo(BigDecimal.ZERO) <= 0 || inspektionsdatum == null || mainsorte == null ){
+            preis == null||preis.compareTo(BigDecimal.ZERO) <= 0  || mainsorte == null ){
             return null;
         }
         Hersteller hersteller1 = herstellerSet.get(hersteller);
@@ -51,7 +50,7 @@ public class Kuchenoperation extends Subjekt {
                     kuchenIdKrem = openIds.get(0);
                     openIds.remove(0);
                 }
-                KuchenImpl kuchen = new KremkuchenImpl(mainsorte, hersteller1, allergen, naehrwert, haltbarkeit, preis, inspektionsdatum, kuchenIdKrem);
+                KuchenImpl kuchen = new KremkuchenImpl(mainsorte, hersteller1, allergen, naehrwert, haltbarkeit, preis,  kuchenIdKrem);
 
                 kuchenMap.put(kuchenIdKrem, Map.of(sorte,kuchen));
 
@@ -69,7 +68,7 @@ public class Kuchenoperation extends Subjekt {
                     kuchenIdObst = openIds.get(0);
                     openIds.remove(0);
                 }
-                KuchenImpl obstkuchen = new ObstkuchenImpl(mainsorte, hersteller1, allergen, naehrwert, haltbarkeit, preis, inspektionsdatum, kuchenIdObst);
+                KuchenImpl obstkuchen = new ObstkuchenImpl(mainsorte, hersteller1, allergen, naehrwert, haltbarkeit, preis, kuchenIdObst);
 
                 kuchenMap.put(kuchenIdObst,Map.of(sorte, obstkuchen));
                 notifyObservers();
@@ -88,7 +87,7 @@ public class Kuchenoperation extends Subjekt {
                     kuchenIdTorte = openIds.get(0);
                     openIds.remove(0);
                 }
-                KuchenImpl obsttorte = new ObsttorteImpl( extrasorte, mainsorte, hersteller1, allergen, naehrwert, haltbarkeit, preis, inspektionsdatum, kuchenIdTorte);
+                KuchenImpl obsttorte = new ObsttorteImpl( extrasorte, mainsorte, hersteller1, allergen, naehrwert, haltbarkeit, preis, kuchenIdTorte);
 
                 kuchenMap.put(kuchenIdTorte, Map.of(sorte,obsttorte));
                 notifyObservers();

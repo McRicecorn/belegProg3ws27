@@ -1,0 +1,30 @@
+### Befehlssatz
+
+- :c Wechsel in den Einfügemodus
+- :r Wechsel in den Anzeigemodus
+- :u Wechsel in den Änderungsmodus
+- :d Wechsel in den Löschmodus
+- :p Wechsel in den Persistenzmodus
+- :x beendet die Anwendung
+
+Einfügemodus:
+
+- \[H-Name\] fügt eine Hersteller\*in ein
+- \[Kuchensorte\] \[H-Name\] \[Preis\] \[Nährwert\] \[Haltbarkeit\] \[kommaseparierte Allergene, einzelnes Komma für keine\] \[\[Obstsorte\]\] \[\[Kremsorte\]\] fügt einen Kuchen ein. Bei keiner Angabe für die optionalen Parameter sind default-Werte zu vergeben. Beispiele:
+  - Kremkuchen Alice 4,50 386 36 Gluten,Erdnuss Butter
+  - Obsttorte Bob 7,50 632 24 Gluten Apfel Sahne
+
+Anzeigemodus:
+
+- hersteller Anzeige der Hersteller\*innen mit der Anzahl der Kuchen
+- kuchen \[\[Kuchensorte\]\] Anzeige der Kuchen - ggf. gefiltert nach Kuchensorte - mit Fachnummer, Inspektionsdatum und verbleibender Haltbarkeit in Sekunden. Die verbleibende Haltbarkeit ergibt sich aus der Differenz zwischen der definierten Haltbarkeit des Kuchens und der Zeit, die seit dem Einfügen (Einfügedatum) vergangen ist. Diese Darstellung muss nur so aktuell wie der letzte Abruf sein.
+- allergene \[enthalten(i)/nicht enthalten(e)\] Anzeige der vorhandenen bzw. nicht vorhandenen Allergene
+
+Löschmodus:
+
+- \[H-Name\] löscht die Hersteller\*in
+- \[Fachnummer\] entfernt den Kuchen aus dem angegebenen Fach
+
+Änderungsmodus:
+
+- \[Fachnummer\] setzt das Datum der Inspektion

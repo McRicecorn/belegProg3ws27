@@ -1,3 +1,4 @@
+package cli.ObserverCollection;
 
 import domainLogic.Kuchenoperation;
 

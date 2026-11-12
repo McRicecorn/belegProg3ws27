@@ -1,16 +1,23 @@
+package cli;
+
+import EventSystem.Events.AddHerstellerEvent;
+import EventSystem.Events.AddKuchenEvent;
+import cli.HandlerCollection.CakeEventHandler;
 import domainLogic.KuchenImpl;
 import domainLogic.Kuchenoperation;
-import domainLogic.Sorten;
+import kuchen.Sorten;
 import kuchen.Allergen;
-import kuchen.Kuchen;
 import verwaltung.Hersteller;
 
 import java.math.BigDecimal;
 import java.time.Duration;
 import java.util.*;
 
+
 public class Console {
     private final Kuchenoperation model;
+    private CakeEventHandler addHerstellerHandler, addKuchenHandler;
+
     public Console(Kuchenoperation model){ this.model=model; }
 
     public void execute(){
@@ -18,7 +25,7 @@ public class Console {
             do{
                 System.out.println("enter command:");//view-Funktionalität
                 String command = s.hasNext() ? s.next() : "x";
-                switch (command.toUpperCase()){
+                switch (command.toLowerCase()){
                     case "c" -> add(s);
                     case "r" -> read(s);
                     case "x" -> System.exit(0);
@@ -32,6 +39,13 @@ public class Console {
 
 
 
+    public void setAddHerstellerHandler(CakeEventHandler addhandler){
+        this.addHerstellerHandler = addhandler;
+    }
+
+    public void setAddKuchenHandler(CakeEventHandler addKuchenHandler) {
+        this.addKuchenHandler = addKuchenHandler;
+    }
 
     // Herstellername - Hersteller wird erstellt
     // bei mehreren Input - Kuchen wird erstellt
@@ -45,27 +59,30 @@ public class Console {
 
         if (chosenAdd.length == 1){
 
-
-           boolean worked = model.createHersteller(chosenAdd[0]);
-           if (worked){
-               System.out.println("Hersteller: " + chosenAdd[0] + " erstellt");
-           }
-           else {
-               System.out.println("Neuer Hersteller konnte nicht erstellt werden");
-           };
-        }
-        else if  (chosenAdd.length == 8 || chosenAdd.length == 7){
-
-
-            String[] allergenenString = chosenAdd[5].split(",");
-            Collection<Allergen> allergene = new ArrayList<Allergen>();
-            for(String allergen : allergenenString){
-                allergene.add(Allergen.valueOf(allergen));
+            if (addHerstellerHandler != null){
+                AddHerstellerEvent  addHerstellerEvent = new AddHerstellerEvent(this,chosenAdd[0]);
+                addHerstellerHandler.handle(addHerstellerEvent);
+            }
+            else{
+                System.out.println("No handler for adding a hersteller");
             }
 
-            Sorten sorte = Sorten.valueOf(chosenAdd[0].trim().substring(0,1).toUpperCase() + chosenAdd[0].substring(1).toLowerCase());
-            Integer worked = model.einfuegen(sorte,chosenAdd[1],new BigDecimal(chosenAdd[2].replace(",",".")),Integer.parseInt(chosenAdd[3]), Duration.ofDays(Long.parseLong(chosenAdd[4])),allergene ,  new Date(),chosenAdd[6], chosenAdd.length == 8 ? chosenAdd[7] : null);
-            System.out.println(worked == null ? "Neuer Kuchen konnte nicht erstellt werden" : worked);
+
+        }
+        else if  (chosenAdd.length == 8 || chosenAdd.length == 7){
+            if (addKuchenHandler != null){
+                String[] allergenenString = chosenAdd[5].split(",");
+                Collection<Allergen> allergene = new ArrayList<Allergen>();
+                for(String allergen : allergenenString){
+                    allergene.add(Allergen.valueOf(allergen));
+                }
+
+                Sorten sorte = Sorten.valueOf(chosenAdd[0].trim().substring(0,1).toUpperCase() + chosenAdd[0].substring(1).toLowerCase());
+                AddKuchenEvent event = new AddKuchenEvent(this, sorte, chosenAdd[1], new BigDecimal(chosenAdd[2].replace(",",".")), Integer.parseInt(chosenAdd[3]), Duration.ofDays(Long.parseLong(chosenAdd[4])), allergene, chosenAdd[6], chosenAdd.length == 8 ? chosenAdd[7] : null);
+                addKuchenHandler.handle(event);
+            }
+
+
         }
         else {
             System.out.println("Invalide eingabe");
@@ -179,7 +196,7 @@ public class Console {
         try {
             s.nextLine();
             int id = s.nextInt();
-            boolean worked = model.bearbeiten(id, new Date());
+            boolean worked = model.bearbeiten(id);
             if (!worked){
                 System.out.println("ID does not exist");
             }

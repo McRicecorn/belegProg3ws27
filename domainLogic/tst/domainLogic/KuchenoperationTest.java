@@ -23,7 +23,6 @@ class KuchenoperationTest {
     int naehrwert;
     Duration haltbarkeit;
     BigDecimal preis;
-    Date inspektionsdatum;
     String kremsorte;
     String obstsorte;
 
@@ -37,7 +36,6 @@ class KuchenoperationTest {
         naehrwert = 100;
         haltbarkeit = Duration.ofDays(7);
         preis = new BigDecimal(10.0);
-        inspektionsdatum = new Date();
         kremsorte = mock().toString();
         obstsorte = mock().toString();
 
@@ -55,7 +53,7 @@ class KuchenoperationTest {
 
                     Kuchenoperation kuchenoperation = new Kuchenoperation();
 
-                    Integer wahr = kuchenoperation.einfuegen(null, null, BigDecimal.ZERO,0,Duration.ZERO,null,    null,  null, null);
+                    Integer wahr = kuchenoperation.einfuegen(null, null, BigDecimal.ZERO,0,Duration.ZERO, null,  null, null);
 
                     assertNull(wahr);
                 }
@@ -64,7 +62,7 @@ class KuchenoperationTest {
 
                     Kuchenoperation kuchenoperation = new Kuchenoperation();
 
-                    Integer wahr = kuchenoperation.einfuegen(Sorten.Kremkuchen, hersteller,preis, naehrwert, haltbarkeit, allergenen,  inspektionsdatum,  null, obstsorte);
+                    Integer wahr = kuchenoperation.einfuegen(Sorten.Kremkuchen, hersteller,preis, naehrwert, haltbarkeit, allergenen,  null, obstsorte);
 
                     assertNull(wahr);
                 }
@@ -73,7 +71,7 @@ class KuchenoperationTest {
 
                     Kuchenoperation kuchenoperation = new Kuchenoperation();
 
-                    Integer wahr = kuchenoperation.einfuegen(Sorten.Kremkuchen, hersteller, preis, naehrwert, haltbarkeit, allergenen, inspektionsdatum,  kremsorte, null);
+                    Integer wahr = kuchenoperation.einfuegen(Sorten.Kremkuchen, hersteller, preis, naehrwert, haltbarkeit, allergenen,  kremsorte, null);
 
                     assertNotNull(wahr);
                 } @Test
@@ -81,7 +79,7 @@ class KuchenoperationTest {
 
                     Kuchenoperation kuchenoperation = new Kuchenoperation();
 
-                    Integer wahr = kuchenoperation.einfuegen(Sorten.Obstkuchen, hersteller,preis,naehrwert, haltbarkeit, allergenen,   inspektionsdatum,  null, obstsorte);
+                    Integer wahr = kuchenoperation.einfuegen(Sorten.Obstkuchen, hersteller,preis,naehrwert, haltbarkeit, allergenen,  null, obstsorte);
 
                     assertNotNull(wahr);
                 }
@@ -90,13 +88,13 @@ class KuchenoperationTest {
 
                     Kuchenoperation kuchenoperation = new Kuchenoperation();
 
-                    Integer wahr = kuchenoperation.einfuegen(Sorten.Obstkuchen, hersteller, preis,naehrwert, haltbarkeit, allergenen,  inspektionsdatum,  kremsorte, null);
+                    Integer wahr = kuchenoperation.einfuegen(Sorten.Obstkuchen, hersteller, preis,naehrwert, haltbarkeit, allergenen,  kremsorte, null);
 
                     assertNull(wahr);
                 } @Test
                 void einfuegen_torte_nullKremsorte_all() {
 
-                    Integer wahr = kuchenoperation.einfuegen(Sorten.Obsttorte, hersteller,  preis,naehrwert, haltbarkeit,allergenen,  inspektionsdatum,  null, obstsorte);
+                    Integer wahr = kuchenoperation.einfuegen(Sorten.Obsttorte, hersteller,  preis,naehrwert, haltbarkeit,allergenen,  null, obstsorte);
 
                     assertNull(wahr);
                 }
@@ -104,7 +102,7 @@ class KuchenoperationTest {
                 void einfuegen_torte_nullObstsorte_all() {
 
 
-                    Integer wahr = kuchenoperation.einfuegen(Sorten.Obsttorte, hersteller,  preis,naehrwert, haltbarkeit,allergenen,  inspektionsdatum,  kremsorte, null);
+                    Integer wahr = kuchenoperation.einfuegen(Sorten.Obsttorte, hersteller,  preis,naehrwert, haltbarkeit,allergenen,  kremsorte, null);
 
                     assertNull(wahr);
                 }
@@ -112,14 +110,14 @@ class KuchenoperationTest {
                 void einfuegen_nullValue_torte() {
 
 
-                    Integer wahr = kuchenoperation.einfuegen(null, hersteller, preis,naehrwert, haltbarkeit, allergenen,  inspektionsdatum, kremsorte, obstsorte);
+                    Integer wahr = kuchenoperation.einfuegen(null, hersteller, preis,naehrwert, haltbarkeit, allergenen, kremsorte, obstsorte);
 
                     assertNull(wahr);
                 }
                 @Test
                 void einfuegen_nullValue_hersteller() {
 
-                    Integer wahr = kuchenoperation.einfuegen(Sorten.Kremkuchen, null, preis,naehrwert, haltbarkeit, allergenen,  inspektionsdatum, kremsorte, obstsorte);
+                    Integer wahr = kuchenoperation.einfuegen(Sorten.Kremkuchen, null, preis,naehrwert, haltbarkeit, allergenen, kremsorte, obstsorte);
 
                     assertNull(wahr);
                 }
@@ -127,14 +125,14 @@ class KuchenoperationTest {
                 void einfuegen_nullValue_allergene() {
 
 
-                    Integer wahr = kuchenoperation.einfuegen(Sorten.Kremkuchen, hersteller,  preis,naehrwert, haltbarkeit, null, inspektionsdatum, kremsorte, obstsorte);
+                    Integer wahr = kuchenoperation.einfuegen(Sorten.Kremkuchen, hersteller,  preis,naehrwert, haltbarkeit, null, kremsorte, obstsorte);
 
                     assertNull(wahr);
                 }
                 @Test
                 void einfuegen_nullValue_inspektionsdatum() {
 
-                    Integer wahr = kuchenoperation.einfuegen(Sorten.Kremkuchen, hersteller, preis,  naehrwert, haltbarkeit,allergenen, null, kremsorte, obstsorte);
+                    Integer wahr = kuchenoperation.einfuegen(Sorten.Kremkuchen, hersteller, preis,  naehrwert, haltbarkeit,allergenen, kremsorte, obstsorte);
 
                     assertNull(wahr);
                 }
@@ -142,7 +140,7 @@ class KuchenoperationTest {
                 @Test
                 void einfuegen_nullValue_haltbarkeit(){
 
-                    Integer wahr = kuchenoperation.einfuegen(Sorten.Kremkuchen, hersteller, preis, naehrwert, null, allergenen, inspektionsdatum, kremsorte, obstsorte);
+                    Integer wahr = kuchenoperation.einfuegen(Sorten.Kremkuchen, hersteller, preis, naehrwert, null, allergenen, kremsorte, obstsorte);
 
                     assertNull(wahr);
                 }
@@ -154,7 +152,7 @@ class KuchenoperationTest {
             void einfuegen_naehrwertLessThanOrEqualsZero(int input) {
 
                 naehrwert = input;
-                Integer wahr = kuchenoperation.einfuegen(Sorten.Obsttorte, hersteller,  preis,naehrwert, haltbarkeit,allergenen,  inspektionsdatum,  kremsorte, null);
+                Integer wahr = kuchenoperation.einfuegen(Sorten.Obsttorte, hersteller,  preis,naehrwert, haltbarkeit,allergenen,  kremsorte, null);
 
                 assertNull(wahr);
 
@@ -170,7 +168,7 @@ class KuchenoperationTest {
                 int naehrwert = input;
 
 
-                Integer wahr = kuchenoperation.einfuegen(Sorten.Kremkuchen, hersteller, preis,naehrwert, haltbarkeit,allergenen,   inspektionsdatum, kremsorte, obstsorte);
+                Integer wahr = kuchenoperation.einfuegen(Sorten.Kremkuchen, hersteller, preis,naehrwert, haltbarkeit,allergenen, kremsorte, obstsorte);
 
                 assertNull(wahr);
             }
@@ -181,7 +179,7 @@ class KuchenoperationTest {
                 Duration haltbarkeit = Duration.ofDays(input);
 
 
-                Integer wahr = kuchenoperation.einfuegen(Sorten.Kremkuchen, hersteller,preis, naehrwert, haltbarkeit,allergenen,   inspektionsdatum, kremsorte, obstsorte);
+                Integer wahr = kuchenoperation.einfuegen(Sorten.Kremkuchen, hersteller,preis, naehrwert, haltbarkeit,allergenen, kremsorte, obstsorte);
 
                 assertNull(wahr);
             }
@@ -192,7 +190,7 @@ class KuchenoperationTest {
 
                 preis = BigDecimal.valueOf(input);
 
-                Integer wahr = kuchenoperation.einfuegen(Sorten.Kremkuchen, hersteller, preis,naehrwert, haltbarkeit,allergenen,   inspektionsdatum, kremsorte, obstsorte);
+                Integer wahr = kuchenoperation.einfuegen(Sorten.Kremkuchen, hersteller, preis,naehrwert, haltbarkeit,allergenen, kremsorte, obstsorte);
 
                 assertNull(wahr);
             }
@@ -211,7 +209,7 @@ class KuchenoperationTest {
             void einfuegen_oneCake(int sortenIndex) {
 
 
-                Integer wahr = kuchenoperation.einfuegen(sorte, hersteller, preis, naehrwert, haltbarkeit,allergenen,  inspektionsdatum, kremsorte, obstsorte);
+                Integer wahr = kuchenoperation.einfuegen(sorte, hersteller, preis, naehrwert, haltbarkeit,allergenen, kremsorte, obstsorte);
 
                 assertEquals(1, wahr);
             }
@@ -221,9 +219,9 @@ class KuchenoperationTest {
 
 
 
-                kuchenoperation.einfuegen(Sorten.Kremkuchen, hersteller, preis,naehrwert, haltbarkeit, allergenen,  inspektionsdatum, kremsorte, obstsorte);
-                kuchenoperation.einfuegen(Sorten.Kremkuchen, hersteller, preis,naehrwert, haltbarkeit,allergenen,   inspektionsdatum, kremsorte, obstsorte);
-                Integer wahr = kuchenoperation.einfuegen(Sorten.Kremkuchen, hersteller, preis,naehrwert, haltbarkeit,  allergenen, inspektionsdatum, kremsorte, obstsorte);
+                kuchenoperation.einfuegen(Sorten.Kremkuchen, hersteller, preis,naehrwert, haltbarkeit, allergenen, kremsorte, obstsorte);
+                kuchenoperation.einfuegen(Sorten.Kremkuchen, hersteller, preis,naehrwert, haltbarkeit,allergenen, kremsorte, obstsorte);
+                Integer wahr = kuchenoperation.einfuegen(Sorten.Kremkuchen, hersteller, preis,naehrwert, haltbarkeit,  allergenen, kremsorte, obstsorte);
 
                 assertEquals(3, wahr);
             }
@@ -235,11 +233,11 @@ class KuchenoperationTest {
                 Sorten sorte = specificCakeList[i];
 
 
-                Integer id1 = kuchenoperation.einfuegen(sorte, hersteller, preis,naehrwert, haltbarkeit,allergenen,   inspektionsdatum, kremsorte, obstsorte);
-                kuchenoperation.einfuegen(sorte, hersteller, preis,naehrwert, haltbarkeit, allergenen,  inspektionsdatum, kremsorte, obstsorte);
+                Integer id1 = kuchenoperation.einfuegen(sorte, hersteller, preis,naehrwert, haltbarkeit,allergenen, kremsorte, obstsorte);
+                kuchenoperation.einfuegen(sorte, hersteller, preis,naehrwert, haltbarkeit, allergenen, kremsorte, obstsorte);
                 kuchenoperation.loeschen(id1);
-                kuchenoperation.einfuegen(sorte, hersteller,preis, naehrwert, haltbarkeit, allergenen,  inspektionsdatum, kremsorte, obstsorte);
-                Integer id4 = kuchenoperation.einfuegen(sorte, hersteller,preis,naehrwert, haltbarkeit, allergenen,   inspektionsdatum, kremsorte, obstsorte);
+                kuchenoperation.einfuegen(sorte, hersteller,preis, naehrwert, haltbarkeit, allergenen, kremsorte, obstsorte);
+                Integer id4 = kuchenoperation.einfuegen(sorte, hersteller,preis,naehrwert, haltbarkeit, allergenen, kremsorte, obstsorte);
 
 
                 assertEquals(3,id4);
@@ -302,7 +300,7 @@ class KuchenoperationTest {
             void auflisten_allCake_oneCakeList() {
 
 
-                kuchenoperation.einfuegen(Sorten.Kremkuchen, hersteller, preis,naehrwert, haltbarkeit,allergenen,   inspektionsdatum, kremsorte, obstsorte);
+                kuchenoperation.einfuegen(Sorten.Kremkuchen, hersteller, preis,naehrwert, haltbarkeit,allergenen, kremsorte, obstsorte);
 
 
                 KuchenImpl[] allCakeList = kuchenoperation.auflisten2();
@@ -311,10 +309,10 @@ class KuchenoperationTest {
             @Test
             void auflisten_allCake_multipleCakeList() {
 
-                kuchenoperation.einfuegen(Sorten.Kremkuchen, hersteller, preis, naehrwert, haltbarkeit,allergenen,  inspektionsdatum, kremsorte, obstsorte);
-                kuchenoperation.einfuegen(Sorten.Obstkuchen, hersteller,  preis,naehrwert, haltbarkeit, allergenen, inspektionsdatum, kremsorte, obstsorte);
-                kuchenoperation.einfuegen(Sorten.Obstkuchen, hersteller, preis,  naehrwert, haltbarkeit,allergenen, inspektionsdatum, kremsorte, obstsorte);
-                kuchenoperation.einfuegen(Sorten.Obsttorte, hersteller,  preis,naehrwert, haltbarkeit,allergenen,  inspektionsdatum, kremsorte, obstsorte);
+                kuchenoperation.einfuegen(Sorten.Kremkuchen, hersteller, preis, naehrwert, haltbarkeit,allergenen, kremsorte, obstsorte);
+                kuchenoperation.einfuegen(Sorten.Obstkuchen, hersteller,  preis,naehrwert, haltbarkeit, allergenen, kremsorte, obstsorte);
+                kuchenoperation.einfuegen(Sorten.Obstkuchen, hersteller, preis,  naehrwert, haltbarkeit,allergenen, kremsorte, obstsorte);
+                kuchenoperation.einfuegen(Sorten.Obsttorte, hersteller,  preis,naehrwert, haltbarkeit,allergenen, kremsorte, obstsorte);
 
 
                 KuchenImpl[] allCakeList = kuchenoperation.auflisten2();
@@ -333,7 +331,7 @@ class KuchenoperationTest {
             @Test
             void auflisten_oneValueList_creme() {
 
-                kuchenoperation.einfuegen(Sorten.Kremkuchen, hersteller,  preis,naehrwert, haltbarkeit, allergenen, inspektionsdatum, kremsorte, obstsorte);
+                kuchenoperation.einfuegen(Sorten.Kremkuchen, hersteller,  preis,naehrwert, haltbarkeit, allergenen, kremsorte, obstsorte);
 
 
                 List<KuchenImpl> specificCakeList = kuchenoperation.auflisten2(Sorten.Kremkuchen);
@@ -343,9 +341,9 @@ class KuchenoperationTest {
             void auflisten_twoValueList_creme() {
 
 
-                kuchenoperation.einfuegen(Sorten.Kremkuchen, hersteller, preis,naehrwert, haltbarkeit, allergenen,  inspektionsdatum,  kremsorte, obstsorte);
-                kuchenoperation.einfuegen(Sorten.Kremkuchen, hersteller,  preis,naehrwert, haltbarkeit, allergenen, inspektionsdatum,  kremsorte, obstsorte);
-                kuchenoperation.einfuegen(Sorten.Obsttorte, hersteller,preis, naehrwert, haltbarkeit, allergenen,  inspektionsdatum,  kremsorte, obstsorte);
+                kuchenoperation.einfuegen(Sorten.Kremkuchen, hersteller, preis,naehrwert, haltbarkeit, allergenen, kremsorte, obstsorte);
+                kuchenoperation.einfuegen(Sorten.Kremkuchen, hersteller,  preis,naehrwert, haltbarkeit, allergenen, kremsorte, obstsorte);
+                kuchenoperation.einfuegen(Sorten.Obsttorte, hersteller,preis, naehrwert, haltbarkeit, allergenen, kremsorte, obstsorte);
 
 
                 List<KuchenImpl> specificCakeList = kuchenoperation.auflisten2(Sorten.Kremkuchen);
@@ -359,16 +357,16 @@ class KuchenoperationTest {
         }
             @Test
             void auflisten_oneValueList_obst() {
-                kuchenoperation.einfuegen(Sorten.Obstkuchen, hersteller,preis, naehrwert, haltbarkeit,allergenen,   inspektionsdatum,  kremsorte, obstsorte);
+                kuchenoperation.einfuegen(Sorten.Obstkuchen, hersteller,preis, naehrwert, haltbarkeit,allergenen, kremsorte, obstsorte);
 
                 List<KuchenImpl> specificCakeList = kuchenoperation.auflisten2(Sorten.Obstkuchen);
                 assertEquals(1, specificCakeList.size());
             }
             @Test
             void auflisten_twoValueList_obst() {
-                kuchenoperation.einfuegen(Sorten.Obstkuchen, hersteller, preis, naehrwert, haltbarkeit,allergenen,  inspektionsdatum,  kremsorte, obstsorte);
-                kuchenoperation.einfuegen(Sorten.Obstkuchen, hersteller,  preis,naehrwert, haltbarkeit,allergenen,  inspektionsdatum,  kremsorte, obstsorte);
-                kuchenoperation.einfuegen(Sorten.Kremkuchen, hersteller, preis, naehrwert, haltbarkeit,allergenen,  inspektionsdatum,  kremsorte, obstsorte);
+                kuchenoperation.einfuegen(Sorten.Obstkuchen, hersteller, preis, naehrwert, haltbarkeit,allergenen,  kremsorte, obstsorte);
+                kuchenoperation.einfuegen(Sorten.Obstkuchen, hersteller,  preis,naehrwert, haltbarkeit,allergenen,  kremsorte, obstsorte);
+                kuchenoperation.einfuegen(Sorten.Kremkuchen, hersteller, preis, naehrwert, haltbarkeit,allergenen, kremsorte, obstsorte);
 
                 List<KuchenImpl> specificCakeList = kuchenoperation.auflisten2(Sorten.Obstkuchen);
                 assertEquals(2, specificCakeList.size());
@@ -382,16 +380,16 @@ class KuchenoperationTest {
 
             @Test
             void auflisten_oneValueList_torte() {
-                kuchenoperation.einfuegen(Sorten.Obsttorte, hersteller, preis,naehrwert, haltbarkeit, allergenen,  inspektionsdatum, kremsorte, obstsorte);
+                kuchenoperation.einfuegen(Sorten.Obsttorte, hersteller, preis,naehrwert, haltbarkeit, allergenen, kremsorte, obstsorte);
 
                 List<KuchenImpl> specificCakeList = kuchenoperation.auflisten2(Sorten.Obsttorte);
                 assertEquals(1, specificCakeList.size());
             }
             @Test
             void auflisten_twoValueList_torte() {
-                kuchenoperation.einfuegen(Sorten.Obsttorte, hersteller, preis, naehrwert, haltbarkeit,allergenen,  inspektionsdatum, kremsorte, obstsorte);
-                kuchenoperation.einfuegen(Sorten.Kremkuchen, hersteller, preis,naehrwert, haltbarkeit,allergenen,   inspektionsdatum, kremsorte, obstsorte);
-                kuchenoperation.einfuegen(Sorten.Obsttorte, hersteller, preis, naehrwert, haltbarkeit,allergenen,  inspektionsdatum, kremsorte, obstsorte);
+                kuchenoperation.einfuegen(Sorten.Obsttorte, hersteller, preis, naehrwert, haltbarkeit,allergenen, kremsorte, obstsorte);
+                kuchenoperation.einfuegen(Sorten.Kremkuchen, hersteller, preis,naehrwert, haltbarkeit,allergenen, kremsorte, obstsorte);
+                kuchenoperation.einfuegen(Sorten.Obsttorte, hersteller, preis, naehrwert, haltbarkeit,allergenen, kremsorte, obstsorte);
 
                 List<KuchenImpl> specificCakeList = kuchenoperation.auflisten2(Sorten.Obsttorte);
                 assertEquals(2, specificCakeList.size());
@@ -429,7 +427,7 @@ class KuchenoperationTest {
 
         @Test
         void bearbeiten_datumValid(){
-            Integer fach = kuchenoperation.einfuegen(Sorten.Kremkuchen, hersteller, preis,naehrwert, haltbarkeit,allergenen,   inspektionsdatum, kremsorte, obstsorte);
+            Integer fach = kuchenoperation.einfuegen(Sorten.Kremkuchen, hersteller, preis,naehrwert, haltbarkeit,allergenen, kremsorte, obstsorte);
 
             boolean worked = kuchenoperation.bearbeiten(fach);
 
@@ -451,7 +449,7 @@ class KuchenoperationTest {
         @ParameterizedTest
         @ValueSource(ints = {-1, 0,999,-999})
         void loeschen_idInvalid(int id){
-            kuchenoperation.einfuegen(sorte, hersteller,preis,  naehrwert, haltbarkeit,  allergenen,inspektionsdatum, kremsorte, obstsorte);
+            kuchenoperation.einfuegen(sorte, hersteller,preis,  naehrwert, haltbarkeit,  allergenen, kremsorte, obstsorte);
             boolean worked = kuchenoperation.loeschen(id);
 
             assertFalse(worked);
@@ -459,17 +457,17 @@ class KuchenoperationTest {
 
         @Test
         void loeschen_idValid(){
-            Integer kuchen = kuchenoperation.einfuegen(sorte, hersteller, preis, naehrwert, haltbarkeit, allergenen, inspektionsdatum, kremsorte, obstsorte);
+            Integer kuchen = kuchenoperation.einfuegen(sorte, hersteller, preis, naehrwert, haltbarkeit, allergenen, kremsorte, obstsorte);
             boolean worked = kuchenoperation.loeschen(kuchen);
 
             assertTrue(worked);
         }
         @Test
         void loeschen_openId(){
-            Integer kuchen = kuchenoperation.einfuegen(sorte, hersteller,  preis,naehrwert, haltbarkeit,allergenen,  inspektionsdatum, kremsorte, obstsorte);
-                             kuchenoperation.einfuegen(sorte, hersteller,preis,  naehrwert, haltbarkeit, allergenen, inspektionsdatum, kremsorte, obstsorte);
+            Integer kuchen = kuchenoperation.einfuegen(sorte, hersteller,  preis,naehrwert, haltbarkeit,allergenen, kremsorte, obstsorte);
+                             kuchenoperation.einfuegen(sorte, hersteller,preis,  naehrwert, haltbarkeit, allergenen, kremsorte, obstsorte);
             kuchenoperation.loeschen(kuchen);
-            Integer kuchen3 = kuchenoperation.einfuegen(sorte, hersteller, preis,naehrwert, haltbarkeit, allergenen,  inspektionsdatum, kremsorte, obstsorte);
+            Integer kuchen3 = kuchenoperation.einfuegen(sorte, hersteller, preis,naehrwert, haltbarkeit, allergenen, kremsorte, obstsorte);
 
             assertEquals(kuchen, kuchen3);
         }

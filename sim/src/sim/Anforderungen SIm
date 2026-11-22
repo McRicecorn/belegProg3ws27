@@ -1,0 +1,46 @@
+
+
+
+### Simulation 1
+
+Ein thread (Produzent) versucht kontinuierlich, einen zufällig erzeugten Kuchen (eine zufällige Auswahl aus einer vordefinierten Liste ist zulässig) in den Automaten einzufügen.
+Ein weiterer thread (Konsument) ruft kontinuierlich die im Automaten enthaltenen Kuchen ab, wählt daraus zufällig einen aus und löscht ihn.
+Diese Simulation sollte nicht terminieren und nicht wait/notify (bzw. await/signal) verwenden. Beide threads sollen für jede Interaktion an der Geschäftslogik eine Ausgabe produzieren.
+Außerdem soll jede Änderung an der Geschäftslogik eine Ausgabe produzieren, sinnvollerweise über Beobachter, ansonsten über den verursachenden thread.
+
+Produzent - fügt Kuchen (kann züfällig aus einer vordefinierten Liste sein) in Automaten ein
+Konsument - wählt zufällig ein Kuchen im Automaten und löscht ihn
+- nicht wait/notify nutzen
+- nicht termnieren
+- jede interaktion mit GL produziert 1 Ausgabe
+- jede Änderung an GL produzier 1 Ausgabe : bestenfalls mit Beobachter, sonst Thread
+
+### Simulation 2
+
+Simulation 2 erweitert Simulation 1: Beim Start wird neben der Kapazität auch eine Anzahl _n_ übergeben. In der Simulation sollen dann _n_ Produzenten und _n_ Konsumenten gestartet werden.
+Die Änderungen an der Geschäftslogik müssen jetzt durch einen Beobachter auf der Konsole ausgegeben werden.
+
+- Start: Argumente: Kapazitätszahl & n
+- n * Konsumenten & n * Produzenten
+- Änderung muss durch Beobachter ausgegeben werden
+
+
+### Simulation 3
+
+Ein weiterer thread ruft kontinuierlich die Liste der enthaltenen Kuchen ab, wählt daraus zufällig einen aus und löst die Inspektion aus.
+Der Konsument löscht nun den Kuchen mit dem ältesten Inspektionsdatum. Einfügen und Löschen sind mit wait/notify (bzw. await/signal) miteinander zu synchronisieren.
+D.h. wenn das Einfügen wegen Kapazitätsmangel nicht möglich ist, werden die Konsumenten benachrichtigt und während diese arbeiten warten die Produzenten.
+Umgekehrt arbeiten auch die Konsumenten nicht während der Ausführung des Einfügens.
+
+Beim Start der Simulation 3 werden drei Parameter übergeben, die Kapazität, die Anzahl der jeweils zu startenden threads (Einfügen, Löschen und Update) und ein Intervall in Millisekunden.
+Die Änderungen an der Geschäftslogik werden jetzt nicht mehr durch einen Beobachter ausgegeben, sondern dafür soll ein thread implementiert werden, der in regelmäßigen Abständen (übergebenes Intervall)
+den Zustand der Geschäftslogik liest und ausgibt. Von diesem thread soll immer nur eine Instanz gestartet werden.
+
+- 1 neuer Thread: wählt zufälligen Kuchen im Automat und macht Inspektion (update)
+- Konsument löscht Kuchen mit ältester Inspektion
+- c & d mit wait/notify miteinander synchronisieren -> kein Platz = kein Einfügen, keine Kuchen = kein löschen
+- 3 Argumente: Kapazität, Anzahl P&K, Intervall in Millisekunden
+- Änderungen an Gl ausgeben nicht mehr durch Beobachter, sondern durch ein extra Thread
+- der extra Thread per Intervall ausgabe Zustand der GL - nur 1 Instanz
+
+-

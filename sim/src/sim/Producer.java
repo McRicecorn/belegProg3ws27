@@ -50,8 +50,6 @@ public class Producer implements Runnable {
     }
 
     void step(Random random){
-        //3 Listen?
-
 
         Sorten sorten = sortenList.get(random.nextInt(sortenList.size()));
         String name = namensliste.get(random.nextInt(namensliste.size()));

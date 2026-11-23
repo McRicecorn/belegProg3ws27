@@ -179,6 +179,10 @@ public class Kuchenoperation extends Subjekt {
         return capacity == kuchenMap.size();
     }
 
+    public boolean isEmpty(){
+        return kuchenMap.isEmpty();
+    }
+
 
     //Bearbeiten (Inspektionsdatum)
     //Muss noch Kuchen ersetzen

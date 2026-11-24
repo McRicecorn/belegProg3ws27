@@ -232,12 +232,6 @@ public class Kuchenoperation extends Subjekt {
         return true;
     }
 
-    //Hersteller löschen - verknüpfte Kuchen löschen
-    static void main() {
-        Sorten sorte = Sorten.Kremkuchen;
-        boolean works = (sorte.equals(Sorten.valueOf("KREMKUCHEN")));
-        System.out.println(works);
-    }
 
 
 

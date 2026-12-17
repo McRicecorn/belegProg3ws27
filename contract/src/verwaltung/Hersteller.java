@@ -1,5 +1,7 @@
 package verwaltung;
 
-public interface Hersteller {
+import java.io.Serializable;
+
+public interface Hersteller extends Serializable {
     String getName();
 }

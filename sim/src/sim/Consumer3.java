@@ -2,9 +2,7 @@ package sim;
 
 import domainLogic.KuchenImpl;
 import domainLogic.Kuchenoperation;
-import kuchen.Kuchen;
 
-import java.util.List;
 import java.util.concurrent.locks.Condition;
 import java.util.concurrent.locks.Lock;
 

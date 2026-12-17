@@ -5,11 +5,12 @@ import kuchen.Allergen;
 import kuchen.Sorten;
 import verwaltung.Hersteller;
 
+import java.io.Serializable;
 import java.math.BigDecimal;
 import java.time.Duration;
 import java.util.*;
 
-public class Kuchenoperation extends Subjekt {
+public class Kuchenoperation extends Subjekt implements Serializable {
 
 
     //3Listen
